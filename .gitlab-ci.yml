@@ -215,18 +215,24 @@ inkscape:macos:
     MSYSTEM: UCRT64
     CCACHE_BASEDIR: $CI_PROJECT_DIR/src
     # ICW = inkscape-ci-windows, https://gitlab.com/inkscape/infra/inkscape-ci-windows
-    ICW_VERSION: 185
+    ICW_VERSION: 196
     ICW_NAME: ink$ICW_VERSION
-    #ICW_RELEASE_URL: $CI_API_V4_URL/projects/46863172/packages/generic/windows/r$ICW_VERSION/${ICW_NAME}_$MSYSTEM.wim
-    # FIXME: this is WIP until the MR is ready
-    ICW_RELEASE_URL: https://gitlab.com/inkscape/infra/inkscape-ci-windows/-/jobs/17464737587/artifacts/raw/ink185_UCRT64.wim
+    ICW_RELEASE_URL: $CI_API_V4_URL/projects/46863172/packages/generic/windows/r$ICW_VERSION/${ICW_NAME}_$MSYSTEM.wim
   before_script:
+    # disable Defender to speed up the build (up to 10%)
+    - |
+      try {
+        Set-MpPreference -DisableRealtimeMonitoring $true -ErrorAction Stop
+        Start-Sleep 5
+      } catch { "### WARNING disabling Defender failed: $_" }
+    # determine drive letter
     - $drive = (Split-Path "${Env:CI_PROJECT_DIR}" -Qualifier)
+    # download and mount image
     - |
       if (-not (Test-Path -Path "$drive/${Env:ICW_NAME}/usr/bin/bash.exe")) {
         (New-Object System.Net.WebClient).DownloadFile("${Env:ICW_RELEASE_URL}", "${drive}/${Env:ICW_NAME}_${Env:MSYSTEM}.wim")
         md "${drive}/${Env:ICW_NAME}"
-        dism /Mount-Wim /MountDir:"${drive}/${Env:ICW_NAME}" /wimfile:"${drive}/${Env:ICW_NAME}_${Env:MSYSTEM}.wim" /Index:1 /ReadOnly
+        dism /Mount-Wim /MountDir:"${drive}/${Env:ICW_NAME}" /wimfile:"${drive}/${Env:ICW_NAME}_${Env:MSYSTEM}.wim" /Index:1 /ReadOnly /Optimize
       }
   artifacts:
     paths:

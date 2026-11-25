@@ -23,8 +23,7 @@ if(WIN32)
     ${MINGW_BIN}/libcairo-script-interpreter-[0-9].dll
     ${MINGW_BIN}/libcairomm-1.16-[0-9]*.dll
     ${MINGW_BIN}/libcdr-0.[0-9]*.dll
-    ${MINGW_BIN}/libcrypto-1_[0-9]*.dll
-    ${MINGW_BIN}/libcrypto-3*.dll
+    ${MINGW_BIN}/libcrypto-4*.dll
     ${MINGW_BIN}/libcryptopp.dll
     ${MINGW_BIN}/libcurl-[0-9]*.dll
     ${MINGW_BIN}/libngtcp2-[0-9]*.dll
@@ -128,8 +127,7 @@ if(WIN32)
     ${MINGW_BIN}/libsigc-3.0-[0-9]*.dll
     ${MINGW_BIN}/libsqlite3-[0-9]*.dll
     ${MINGW_BIN}/libssh2-[0-9]*.dll
-    ${MINGW_BIN}/libssl-1_[0-9]*.dll
-    ${MINGW_BIN}/libssl-3*.dll
+    ${MINGW_BIN}/libssl-4*.dll
     ${MINGW_BIN}/libstdc++-[0-9]*.dll
     ${MINGW_BIN}/libSvtAv1Enc-[0-9]*.dll
     ${MINGW_BIN}/libtermcap-[0-9]*.dll
@@ -150,6 +148,7 @@ if(WIN32)
     ${MINGW_BIN}/libx264-[0-9]*.dll
     ${MINGW_BIN}/libx265-[0-9]*.dll
     ${MINGW_BIN}/libyuv.dll
+    ${MINGW_BIN}/libz-1.dll
     ${MINGW_BIN}/libzstd.dll
     ${MINGW_BIN}/nss[0-9]*.dll
     ${MINGW_BIN}/nssutil[0-9]*.dll
