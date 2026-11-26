@@ -20,8 +20,6 @@
 #include <sstream>
 #include <unistd.h>
 
-#include "util-string/string-convert.h"
-
 namespace Inkscape::Colors::CMS {
 
 /**
@@ -32,9 +30,7 @@ bool _cmsWriteTag(cmsHPROFILE hProfile, cmsTagSignature tag, std::string const &
     bool result = false;
     auto ContextID = cmsGetProfileContextID(hProfile);
     if (auto mlu = cmsMLUalloc(ContextID, 1)) {
-        std::wstring wide_string = utf8_to_wstring(value);
-        // Todo: Use cmsMLUsetUTF8() when widely available.
-        if (cmsMLUsetWide(mlu, "en", "US", wide_string.c_str())) {
+        if (cmsMLUsetUTF8(mlu, "en", "US", value.c_str())) {
             result = cmsWriteTag(hProfile, tag,  mlu);
         }
         cmsMLUfree(mlu);
@@ -215,18 +211,13 @@ static void sanitize_name(std::string &str)
  */
 std::string Profile::getName(bool sanitize) const
 {
-    std::string name;
-    cmsUInt32Number byteLen = cmsGetProfileInfo(_handle, cmsInfoDescription, "en", "US", nullptr, 0);
-    if (byteLen > 0) {
-        // allocate buffer at least byteLen bytes in size
-        constexpr int wc = sizeof(wchar_t);
-        std::vector<wchar_t> data((byteLen + wc - 1) / wc);
-        // Todo: Use cmsGetProfileInfoUTF8() when widely available.
-        auto readLen = cmsGetProfileInfo(_handle, cmsInfoDescription, "en", "US", data.data(), byteLen);
-        if (readLen < byteLen) {
-            g_warning("Profile::get_name(): icc data read less than expected!");
-        }
-        name = wstring_to_utf8(data.data());
+    cmsUInt32Number size = cmsGetProfileInfoUTF8(_handle, cmsInfoDescription, "en", "US", nullptr, 0);
+    if (size == 0)
+        return "";
+    std::string name(size-1, 0);
+    auto readLen = cmsGetProfileInfoUTF8(_handle, cmsInfoDescription, "en", "US", name.data(), size);
+    if (readLen < size) {
+        g_warning("Profile::get_name(): icc data read less than expected!");
     }
     if (sanitize)
         sanitize_name(name);
