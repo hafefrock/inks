@@ -991,7 +991,7 @@ void SPNamedView::temporarily_show_guides(bool show) {
 void SPNamedView::set_origin_follows_page(bool on) {
     if (auto repr = getRepr()) {
         repr->setAttributeBoolean("origin-correction", on);
-        requestModified(SP_OBJECT_MODIFIED_FLAG);
+        requestModified(SP_OBJECT_MODIFIED_FLAG | SP_NAMEDVIEW_ORIGIN_CORRECTION_MODIFIED_FLAG);
     }
 }
 

@@ -66,8 +66,10 @@ PageManager::PageManager(SPDocument *document)
         }
     });
     // Watch the document for modifications, so that if its NamedView "origin-correction" attr changes, we pick it up
-    _doc_modified_conn = _document->connectModified([this](unsigned int) {
-        _selected_page_origin_changed_signal.emit();
+    _doc_modified_conn = _document->connectModified([this](unsigned int flags) {
+        if (flags & SP_NAMEDVIEW_ORIGIN_CORRECTION_MODIFIED_FLAG) {
+            _selected_page_origin_changed_signal.emit();
+        }
     });
 }
 
