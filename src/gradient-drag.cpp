@@ -109,8 +109,10 @@ static void gr_drag_sel_modified(Inkscape::Selection */*selection*/, guint /*fla
     } else {
         drag->updateDraggers ();
     }
-    drag->updateLines ();
-    drag->updateLevels ();
+    if (drag->isNonEmpty()) {
+        drag->updateLines ();
+        drag->updateLevels ();
+    }
 }
 
 /**
