@@ -68,8 +68,6 @@ protected:
     Geom::IntRect           bbox_pick_scaled;
     Geom::IntRect           bbox_draw_scaled;
 
-    char*                   font_descr; // For debugging
-
     friend class DrawingText;
 };
 
