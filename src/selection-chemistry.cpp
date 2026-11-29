@@ -512,7 +512,7 @@ void ObjectSet::duplicate(bool suppressDone, bool duplicateLayer, bool includeHi
             // please roll back or make some more loops to handle well, keep as it for speed
             // and simplicity
             auto itm = cast<SPItem>(doc->getObjectByRepr(node));
-            if (!sp_repr_is_def(node) && includeHidden || (!itm || !itm->isHidden())) {
+            if (!sp_repr_is_def(node) && (includeHidden || !itm || !itm->isHidden())) {
                 newsel.push_back(node);
             }
         }
