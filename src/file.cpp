@@ -590,7 +590,9 @@ void sp_import_document(SPDesktop *desktop, SPDocument *clipdoc, bool in_place, 
         min = clipboard->getAttributePoint("min", min);
         max = clipboard->getAttributePoint("max", max);
         bbox = Geom::Rect(min, max) * target_document->dt2doc();
-        offset = bbox.min();
+        if (!clipboard->getAttributeBoolean("isNodes")) {
+            offset = bbox.min();
+        }
     }
     if (!in_place) {
         auto &m = desktop->getNamedView()->snap_manager;
