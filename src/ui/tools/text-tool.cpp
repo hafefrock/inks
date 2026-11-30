@@ -715,6 +715,17 @@ bool TextTool::root_handler(CanvasEvent const &event)
             auto const kerning_not_supported_message = _("Text spacing modification is not supported in SVG Flowtext");
             auto const group0_keyval = get_latin_keyval(event);
 
+#ifdef _WIN32
+            // Windows Alt codes: holding Alt while typing digits on the keypad composes a character,
+            // which arrives through the input method once Alt is released. The digit presses
+            // themselves must neither kern the text nor reach Alt+Keypad shortcuts.
+            if ((text || nascent_object) && mod_alt_only(event) &&
+                group0_keyval >= GDK_KEY_KP_0 && group0_keyval <= GDK_KEY_KP_9) {
+                ret = true;
+                return;
+            }
+#endif
+
             if (group0_keyval == GDK_KEY_KP_Add || group0_keyval == GDK_KEY_KP_Subtract) {
                 if (!(event.modifiers & GDK_CONTROL_MASK)) { // mod2 is NumLock; if on, type +/- keys
                     return; // otherwise pass on keypad +/- so they can zoom
