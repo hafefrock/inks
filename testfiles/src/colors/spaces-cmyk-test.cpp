@@ -85,6 +85,11 @@ TEST_F(ColorsSpacesCmykProtected, overInk)
     ASSERT_FALSE(overInk({0.0, 1.0, 1.0, 0.19}));
 }
 
+TEST(ColorsSpacesHsl, getBestPicker)
+{
+    ASSERT_EQ(Manager::get().find(CMYK)->getBestPicker()->getName(), "DeviceCMYK");
+}
+
 } // namespace
 
 /*

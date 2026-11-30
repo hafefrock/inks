@@ -32,6 +32,7 @@
 #include "sp-object.h"                               // for SP_OBJECT_VIEWPO...
 #include "viewbox.h"                                 // for SPViewBox
 
+#include "colors/document-cms.h"
 #include "svg/svg-length.h"                          // for SVGLength
 #include "svg/svg.h"                                 // for sp_svg_length_wr...
 #include "util/units.h"                              // for Quantity
@@ -273,6 +274,8 @@ void SPRoot::update(SPCtx *ctx, guint flags)
     if( !this->parent ) {
         this->setRootDimensions();
     }
+
+    document->getDocumentCMS().invalidateCaches();
 
     // Calculate x, y, width, height from parent/initial viewport
     this->calcDimsFromParentViewport(ictx, false, cloned ? cast<SPUse>(parent) : nullptr);

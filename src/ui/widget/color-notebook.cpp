@@ -98,8 +98,10 @@ void ColorNotebook::_initUI()
     _combo->set_tooltip_text(_("Choose style of color selection"));
 
     // Add all universal (non-document icc profile) color spaces
-    for (auto &space : Colors::Manager::get().spaces(Space::Traits::Picker)) {
-        _addPageForSpace(space);
+    for (auto &picker : Colors::Manager::get().pickers()) {
+        if (auto space = Colors::Manager::get().find(picker->getType())) {
+            _addPageForSpace(space);
+        }
     }
 
     _label = Gtk::make_managed<Gtk::Label>();
@@ -297,7 +299,7 @@ void ColorNotebook::_addPageForSpace(std::shared_ptr<Colors::Space::AnySpace> sp
     _combo->add_row(space->getIcon(), mode_name, page_num);
 
     auto prefs = Inkscape::Preferences::get();
-    auto obs = prefs->createObserver(space->getPrefsPath() + "visible", [this,selector_widget,page_num](const Preferences::Entry& value) {
+    auto obs = prefs->createObserver(Colors::Picker::prefPath() + space->getName() + "visible", [this,selector_widget,page_num](const Preferences::Entry& value) {
         _combo->set_row_visible(page_num, value.getBool());
         selector_widget->set_visible(value.getBool());
     });

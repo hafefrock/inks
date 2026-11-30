@@ -96,7 +96,6 @@ protected:
         cms.clearDirectoryPaths();
         std::string icc_dir = INKSCAPE_TESTS_DIR "/data/colors/";
         cms.addDirectoryPath(icc_dir, false);
-        cms.refreshProfiles();
 
         std::string svg_objs_file = INKSCAPE_TESTS_DIR "/data/colors/cms-in-objs.svg";
         doc = SPDocument::createNewDoc(svg_objs_file.c_str());
@@ -130,7 +129,7 @@ TEST_F(SPIColorInterpolationTest, ReadsStandardGlobalProfile) {
 
 TEST_F(SPIColorInterpolationTest, ReadsCustomDocumentProfile) {
     /* Document ICC Profiles */
-    ASSERT_TRUE(doc->getDocumentCMS().getSpace("grb"))
+    ASSERT_TRUE(doc->getDocumentCMS().getSpaceByName("grb"))
         << "Test SVG failed to load the custom profile.";
 
     style->color_interpolation.read("grb");
@@ -139,7 +138,7 @@ TEST_F(SPIColorInterpolationTest, ReadsCustomDocumentProfile) {
     ASSERT_NE(space_grb, nullptr) << "Interpolation space is null!";
     EXPECT_EQ(space_grb->getSvgName(), "grb");
 
-    ASSERT_TRUE(doc->getDocumentCMS().getSpace("cmyk-rcm"))
+    ASSERT_TRUE(doc->getDocumentCMS().getSpaceByName("cmyk-rcm"))
         << "Test SVG failed to load the custom profile.";
 
     style->color_interpolation.read("cmyk-rcm");

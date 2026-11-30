@@ -48,6 +48,7 @@ void ColorSet::clear()
     if (!_colors.empty()) {
         _colors.clear();
         _colors_index.clear();
+        _single_space.reset();
         colors_cleared();
     }
 }
@@ -150,7 +151,7 @@ unsigned ColorSet::setAll(ColorSet const &other)
 {
     unsigned changed = 0;
     for (auto &[id, color] : other) {
-        changed += _set(id, color);
+        changed += _set(id, color, false);
     }
     if (changed > 0) {
         colors_changed();
@@ -166,9 +167,9 @@ unsigned ColorSet::setAll(ColorSet const &other)
  *
  * @returns true if this color was changed.
  */
-bool ColorSet::set(std::string id, Color const &other)
+bool ColorSet::set(std::string id, Color const &other, bool keep_space)
 {
-    if (_set(std::move(id), other)) {
+    if (_set(std::move(id), other, keep_space)) {
         colors_changed();
         return true;
     }
@@ -182,14 +183,15 @@ bool ColorSet::set(std::string id, Color const &other)
  *
  * @returns true if the color was new or changed.
  */
-bool ColorSet::set(Color const &other)
+bool ColorSet::set(Color const &other, bool keep_space)
 {
     // Always clear the colors if it's being used differently
     if (_colors.size() != 1 || _colors[0].first != "single") {
         _colors.clear();
         _colors_index.clear();
+        _single_space.reset();
     }
-    return set("single", other);
+    return set("single", other, keep_space);
 }
 
 /**
@@ -204,16 +206,34 @@ std::optional<Color> ColorSet::get() const
 
 /*
  * Internal function for setting a color by id without calling the changed signal.
+ *
+ * @id         - The id to use in the map to remember multiple colors
+ * @other      - The color to set, including its color space
+ * @keep_space - If true, the original color space of an existing id is retained and the
+ *               other color is first converted into that space before setting values.
+ *
+ * @returns true if the color has changed in the ColorSet for this id.
  */
-bool ColorSet::_set(std::string const &id, Color const &other)
+bool ColorSet::_set(std::string const &id, Color const &other, bool keep_space)
 {
     auto it = _colors_index.find(id);
     if (it != _colors_index.end()) {
         auto &color = _colors[it->second].second;
 
         auto was = color;
-        color.set(other, true);
+        color.set(other, keep_space || _space_constraint);
+        // _single_space acts as a flag which can not be set
+        if (!_space_constraint && _single_space && _single_space != color.getSpace()) {
+            _single_space.reset();
+        }
         return was != color;
+    }
+
+    // Single space flag can only be set by the first color in the color set, and any other
+    // color added can only unset the flag. So it's not the canonical answer to if a set
+    // is single space but does tell you if only the same color spaces were added
+    if (!_space_constraint && _colors_index.empty()) {
+        _single_space = other.getSpace();
     }
 
     // Add a new entry for this id
@@ -228,8 +248,12 @@ bool ColorSet::_set(std::string const &id, Color const &other)
     }
 
     size_t pos = _colors.size();
-    _colors.emplace_back(id, copy);
+    _colors.emplace_back(id, std::move(copy));
     _colors_index.emplace(_colors.back().first, pos);
+
+    if (!_space_constraint && _single_space && _single_space != other.getSpace()) {
+        _single_space.reset();
+    }
 
     return true;
 }
@@ -346,6 +370,8 @@ std::shared_ptr<Space::AnySpace> ColorSet::getBestSpace() const
 {
     if (_space_constraint)
         return _space_constraint;
+    if (_single_space)
+        return _single_space;
 
     unsigned biggest = 0;
     std::shared_ptr<Space::AnySpace> ret;

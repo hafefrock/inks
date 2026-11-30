@@ -15,6 +15,8 @@
 
 #include "color-wheel-factory.h"
 #include "colors/color-set.h"
+#include "colors/manager.h"
+#include "colors/spaces/base.h"
 #include "ink-color-wheel.h"
 #include "generic/spin-button.h"
 #include "ui/builder-utils.h"
@@ -92,7 +94,8 @@ ColorPage::ColorPage(std::shared_ptr<Space::AnySpace> space, std::shared_ptr<Col
     }
 
     // Color wheel
-    auto wheel_type = _specific_colors->getComponents().get_wheel_type();
+    auto wheel_type = Colors::Manager::get().findPicker(_space->getType())->getWheelType();
+
     // there are only a few types of color wheel supported:
     if (can_create_color_wheel(wheel_type)) {
         _expander.property_expanded().signal_changed().connect([this, wheel_type]() {

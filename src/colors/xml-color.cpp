@@ -125,8 +125,10 @@ Paint xml_to_paint(XML::Document const *xml, SPDocument *doc)
             auto space = Manager::get().find(space_name);
 
             if (!space && doc)
-                space = doc->getDocumentCMS().getSpace(space_name);
+                space = doc->getDocumentCMS().getSpaceByName(space_name);
 
+            // TODO: Add "intent" to the xml record as "icc" is not enough to know
+            // how to convert the given color, or include it in the document correctly.
             if (auto icc_id = color_xml->attribute("icc")) {
                 // Make a temporary space for the icc information, if possible
                 if (!space)

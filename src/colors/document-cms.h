@@ -64,13 +64,16 @@ public:
     }
 
     std::pair<std::string, bool> checkProfileName(Colors::CMS::Profile const &profile, RenderingIntent intent, std::optional<std::string> name = {}) const;
+    std::shared_ptr<Inkscape::Colors::Space::AnySpace> ensureColorSpaceIsInstalled(std::shared_ptr<Inkscape::Colors::Space::AnySpace> const &space);
     std::optional<std::string> attachProfileToDoc(std::string const &lookup, ColorProfileStorage storage,
                                                   RenderingIntent intent);
     std::string attachProfileToDoc(Colors::CMS::Profile const &profile, ColorProfileStorage storage,
                                    RenderingIntent intent);
     void setRenderingIntent(std::string const &name, RenderingIntent intent);
 
-    std::shared_ptr<Space::CMS> getSpace(std::string const &name) const;
+    std::shared_ptr<Space::CMS> getSpaceByName(std::string const &name) const;
+    std::shared_ptr<Space::CMS> getSpaceByProfileId(std::string const &id, RenderingIntent intent) const;
+    std::shared_ptr<Space::CMS> getSpaceById(int id) const;
 
     ColorProfile *getColorProfileForSpace(std::string const &name) const;
     ColorProfile *getColorProfileForSpace(std::shared_ptr<Space::CMS> space) const;
@@ -79,8 +82,13 @@ public:
     std::vector<ColorProfile *> getObjects() const;
 
     std::shared_ptr<Space::AnySpace> findSvgColorSpace(std::string const &input) const;
+
+    std::shared_ptr<Space::AnySpace> getDocumentColorSpace() const;
+    bool setDocumentColorSpace(std::shared_ptr<Space::AnySpace> const &space);
+
+    void invalidateCaches();
 private:
-    void refreshResources();
+    void _refresh_resources();
 
     SPDocument *_document = nullptr;
     std::vector<std::shared_ptr<ColorProfileLink>> _links;
@@ -88,12 +96,15 @@ private:
     sigc::scoped_connection _resource_connection;
     sigc::signal<void()> _changed_signal;
 
-    mutable std::map<std::string, std::shared_ptr<Space::CMS>> _spaces;
+    mutable std::shared_ptr<Space::AnySpace> _document_space;
+    mutable std::map<std::string, std::shared_ptr<Space::CMS>> _spaces_by_name;
+    mutable std::map<std::pair<std::string, RenderingIntent>, std::shared_ptr<Space::CMS>> _spaces_by_profile_id;
 
 protected:
     friend class ColorProfileLink;
 
     sigc::signal<void(std::shared_ptr<Space::AnySpace>)> _modified_signal;
+    void _update_intent(std::shared_ptr<Space::CMS>, RenderingIntent new_intent);
 };
 
 } // namespace Colors

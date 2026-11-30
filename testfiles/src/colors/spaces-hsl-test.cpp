@@ -94,6 +94,11 @@ TEST(ColorsSpacesHsl, components)
     ASSERT_EQ(c[2].id, "l");
 }
 
+TEST(ColorsSpacesHsl, getBestPicker)
+{
+    ASSERT_EQ(Manager::get().find(HSL)->getBestPicker()->getName(), "HSL");
+}
+
 } // namespace
 
 /*

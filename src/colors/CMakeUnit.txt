@@ -4,6 +4,7 @@ set(colors_unit_SRC
 	cms/profile.cpp
 	cms/transform.cpp
 	cms/transform-color.cpp
+	color-set.cpp
 	color.cpp
 	manager.cpp
 	parser.cpp
@@ -35,6 +36,7 @@ set(colors_unit_SRC
 	cms/transform.h
 	cms/transform-color.h
 	cms/transform-surface.h
+	color-set.h
 	color.h
 	manager.h
 	parser.h

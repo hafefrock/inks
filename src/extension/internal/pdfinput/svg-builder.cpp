@@ -1072,7 +1072,7 @@ std::shared_ptr<Colors::Space::AnySpace> SvgBuilder::_getColorSpace(std::shared_
     auto &cms = _doc->getDocumentCMS();
     // Attempts to attach the profile to the document, if it already exists returns the name
     auto name = cms.attachProfileToDoc(*profile, ColorProfileStorage::HREF_DATA, intent);
-    return cms.getSpace(name);
+    return cms.getSpaceByName(name);
 }
 
 /**

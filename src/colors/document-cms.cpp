@@ -19,6 +19,7 @@
 #include "object/color-profile.h"
 #include "object/sp-defs.h"
 #include "object/sp-root.h"
+#include "preferences.h"
 
 namespace Inkscape::Colors {
 
@@ -72,7 +73,7 @@ bool ColorProfileLink::generateSpace()
     if (space)
         throw ColorError("Unexpected generation of CMS profile space");
 
-    std::shared_ptr<Inkscape::Colors::CMS::Profile> profile;
+    std::shared_ptr<CMS::Profile> profile;
 
     auto data = cp->getProfileData();
     auto local_id = cp->getLocalProfileId();
@@ -99,6 +100,8 @@ bool ColorProfileLink::updateSpace()
         return generateSpace();
     }
     if (space->getIntent() != cp->getRenderingIntent()) {
+        // Call BEFORE setIntent to know the old key and pass in new key
+        tracker->_update_intent(space, cp->getRenderingIntent());
         space->setIntent(cp->getRenderingIntent());
         return true;
     }
@@ -108,9 +111,10 @@ bool ColorProfileLink::updateSpace()
 DocumentCMS::DocumentCMS(SPDocument *document)
     : _document(document)
 {
-    if (document)
+    if (document) {
         _resource_connection =
-            _document->connectResourcesChanged("iccprofile", sigc::mem_fun(*this, &DocumentCMS::refreshResources));
+            _document->connectResourcesChanged("iccprofile", sigc::mem_fun(*this, &DocumentCMS::_refresh_resources));
+    }
 }
 
 DocumentCMS::~DocumentCMS()
@@ -142,10 +146,10 @@ std::optional<Color> DocumentCMS::parse(std::string const &value) const
             return Color::ifValid(space_type, std::move(values));
 
         // Find a space or construct an anonymous one so we don't lose data.
-        if (!_spaces.contains(cms_name)) {
-            _spaces[cms_name] = std::make_shared<Space::CMS>(cms_name, values.size());
+        if (!_spaces_by_name.contains(cms_name)) {
+            _spaces_by_name[cms_name] = std::make_shared<Space::CMS>(cms_name, values.size());
         }
-        auto space = _spaces.find(cms_name)->second;
+        auto space = _spaces_by_name.find(cms_name)->second;
 
         if (!space->hasValidCmsProfile()) {
             for (int i = 2; i >= 0; i--) {
@@ -163,7 +167,7 @@ std::optional<Color> DocumentCMS::parse(std::string const &value) const
  * Make sure the icc-profile resource list is linked and up to date
  * with the color manager's list of available color spaces.
  */
-void DocumentCMS::refreshResources()
+void DocumentCMS::_refresh_resources()
 {
     bool changed = false;
 
@@ -197,6 +201,9 @@ void DocumentCMS::refreshResources()
     if (changed) {
         _changed_signal.emit();
     }
+
+    // 4. Invalidate caches for map and document_profile
+    invalidateCaches();
 }
 
 /**
@@ -204,7 +211,7 @@ void DocumentCMS::refreshResources()
  */
 std::shared_ptr<Space::CMS> DocumentCMS::addProfileURI(std::string uri, std::string name, RenderingIntent intent)
 {
-    return addProfile(Inkscape::Colors::CMS::Profile::create_from_uri(std::move(uri)), std::move(name), intent);
+    return addProfile(CMS::Profile::create_from_uri(std::move(uri)), std::move(name), intent);
 }
 
 /**
@@ -217,12 +224,29 @@ std::shared_ptr<Space::CMS> DocumentCMS::addProfile(std::shared_ptr<CMS::Profile
     auto space = std::make_shared<Space::CMS>(profile, name);
 
     name = space->getName();
-    if (_spaces.contains(name))
+    if (_spaces_by_name.contains(name))
         throw ColorError("Color profile with that name already exists.");
 
     space->setIntent(intent != RenderingIntent::UNKNOWN ? intent : RenderingIntent::PERCEPTUAL);
-    _spaces[name] = space;
+    _spaces_by_name[name] = space;
+    _spaces_by_profile_id[{profile->getId(), intent}] = space;
     return space;
+}
+
+/**
+ * Ensure space_by_profile_id is up to date with any rendering intent changes
+ *
+ * @arg space - The CMS space BEFORE its intent has been changed
+ * @arg new_intent - The intent the space will be set to.
+ */
+void DocumentCMS::_update_intent(std::shared_ptr<Space::CMS> space, RenderingIntent new_intent)
+{
+    // No profile means automatic/empty and can be ignored as it has no profile, and no profile id.
+    if (auto profile = space->getProfile()) {
+        std::pair<std::string, RenderingIntent> key = {profile->getId(), space->getIntent()};
+        _spaces_by_profile_id.erase(key);
+        _spaces_by_profile_id[{profile->getId(), new_intent}] = space;
+    }
 }
 
 /**
@@ -230,10 +254,15 @@ std::shared_ptr<Space::CMS> DocumentCMS::addProfile(std::shared_ptr<CMS::Profile
  */
 void DocumentCMS::removeProfile(std::shared_ptr<Space::CMS> space)
 {
-    auto result = std::find_if(_spaces.begin(), _spaces.end(), [space](const auto &it) { return it.second == space; });
-
-    if (result != _spaces.end())
-        _spaces.erase(result);
+    auto named = std::find_if(_spaces_by_name.begin(), _spaces_by_name.end(), [space](const auto &it) { return it.second == space; });
+    if (named != _spaces_by_name.end()) {
+        _spaces_by_name.erase(named);
+    }
+    auto idd = std::find_if(_spaces_by_profile_id.begin(), _spaces_by_profile_id.end(), [space](const auto &it) { return it.second == space; });
+    if (idd != _spaces_by_profile_id.end()) {
+        _spaces_by_profile_id.erase(idd);
+    }
+    invalidateCaches();
 }
 
 /**
@@ -247,28 +276,48 @@ void DocumentCMS::removeProfile(std::shared_ptr<Space::CMS> space)
  *
  * @returns The sanitized name checked against the document's existing profiles, and true if the profile exists.
  */
-std::pair<std::string, bool> DocumentCMS::checkProfileName(Colors::CMS::Profile const &profile, RenderingIntent intent, std::optional<std::string> name) const
+std::pair<std::string, bool> DocumentCMS::checkProfileName(CMS::Profile const &profile, RenderingIntent intent, std::optional<std::string> name) const
 {
+    std::shared_ptr<Space::CMS> space;
+
     if (name && !name->empty()) {
-        if (auto space = getSpace(*name)) {
-            if (*space->getProfile() == profile && space->getIntent() == intent) {
-                // This document already contains this exact profile and intent
-                return std::make_pair(*name, true);
-            }
-        }
+        space = getSpaceByName(*name);
+    }
+    if (!space) {
+        space = getSpaceByProfileId(profile.getId(), intent);
+    }
+    if (space && *space->getProfile() == profile && space->getIntent() == intent) {
+        // This document already contains this exact profile and intent
+        return std::make_pair(space->getName(), true);
     }
     // Get a sanitized name from the profile
     auto new_name = profile.getName(true);
-    if (auto space = getSpace(new_name)) {
+    if (auto space = getSpaceByName(new_name)) {
         if (space->getIntent() == intent) {
             // Profile is already in use
             return std::make_pair(std::move(new_name), true);
         } else {
             // Append intent when it's used but not the same intent
-            new_name += "-" + Colors::intentIds[intent];
+            new_name += "-" + intentIds[intent];
         }
     }
-    return std::make_pair(std::move(new_name), (bool)getSpace(new_name));
+    return std::make_pair(std::move(new_name), (bool)getSpaceByName(new_name));
+}
+
+/**
+ * Ensure that the given color space is available in the current document.
+ */
+std::shared_ptr<Space::AnySpace> DocumentCMS::ensureColorSpaceIsInstalled(std::shared_ptr<Space::AnySpace> const &space)
+{
+    // Only cms profiles need to be made available
+    if (auto cms = std::dynamic_pointer_cast<Space::CMS>(space)) {
+        if (getColorProfileForSpace(cms)) {
+            return space; // This space is from this document originally.
+        }
+        auto new_name = attachProfileToDoc(*cms->getProfile(), ColorProfileStorage::HREF_DATA, RenderingIntent::AUTO);
+        return findSvgColorSpace(new_name);
+    }
+    return space;
 }
 
 /**
@@ -285,7 +334,7 @@ std::pair<std::string, bool> DocumentCMS::checkProfileName(Colors::CMS::Profile 
 std::optional<std::string> DocumentCMS::attachProfileToDoc(std::string const &lookup, ColorProfileStorage storage,
                                                            RenderingIntent intent)
 {
-    auto &cms = Inkscape::Colors::CMS::System::get();
+    auto &cms = CMS::System::get();
     if (auto profile = cms.getProfile(lookup)) {
         return attachProfileToDoc(*profile, storage, intent);
     }
@@ -302,7 +351,7 @@ std::optional<std::string> DocumentCMS::attachProfileToDoc(std::string const &lo
  *
  * @returns The new sanitized name for the color space in the document.
  */
-std::string DocumentCMS::attachProfileToDoc(Colors::CMS::Profile const &profile, ColorProfileStorage storage,
+std::string DocumentCMS::attachProfileToDoc(CMS::Profile const &profile, ColorProfileStorage storage,
                                             RenderingIntent intent)
 {
     auto [new_name, exists] = checkProfileName(profile, intent);
@@ -313,15 +362,43 @@ std::string DocumentCMS::attachProfileToDoc(Colors::CMS::Profile const &profile,
 }
 
 /**
- * Get the specific color space from the list of available spaces.
+ * Get the specific color space from the list of available spaces using the name.
  *
  * @arg name - The name of the color space
  */
-std::shared_ptr<Space::CMS> DocumentCMS::getSpace(std::string const &name) const
+std::shared_ptr<Space::CMS> DocumentCMS::getSpaceByName(std::string const &name) const
 {
-    auto it = _spaces.find(name);
-    if (it != _spaces.end())
+    auto it = _spaces_by_name.find(name);
+    if (it != _spaces_by_name.end())
         return it->second;
+    return nullptr;
+}
+
+/**
+ * Get the specific color space from the list of available spaces using the icc profile hash Id
+ *
+ * @arg id - The hash id of the color space's icc profile
+ */
+std::shared_ptr<Space::CMS> DocumentCMS::getSpaceByProfileId(std::string const &id, RenderingIntent intent) const
+{
+    auto it = _spaces_by_profile_id.find({id, intent});
+    if (it != _spaces_by_profile_id.end())
+        return it->second;
+    return nullptr;
+}
+
+/**
+ * Get the specific color space using a unique id int.
+ *
+ * @arg id - The unique id of the color space from space->getId()
+ */
+std::shared_ptr<Space::CMS> DocumentCMS::getSpaceById(int id) const
+{
+    for (auto &link : _links) {
+        if (link->space && link->space->getId() == id) {
+            return link->space;
+        }
+    }
     return nullptr;
 }
 
@@ -332,7 +409,7 @@ std::shared_ptr<Space::CMS> DocumentCMS::getSpace(std::string const &name) const
  */
 ColorProfile *DocumentCMS::getColorProfileForSpace(std::string const &name) const
 {
-    return getColorProfileForSpace(getSpace(name));
+    return getColorProfileForSpace(getSpaceByName(name));
 }
 
 /**
@@ -383,7 +460,7 @@ std::vector<std::shared_ptr<Space::CMS>> DocumentCMS::getSpaces() const
  */
 std::shared_ptr<Space::AnySpace> DocumentCMS::findSvgColorSpace(std::string const &input) const
 {
-    if (auto space = getSpace(input)) {
+    if (auto space = getSpaceByName(input)) {
         return space;
     }
     return Manager::get().findSvgColorSpace(input);
@@ -401,6 +478,33 @@ std::vector<ColorProfile *> DocumentCMS::getObjects() const
         }
     }
     return ret;
+}
+
+std::shared_ptr<Space::AnySpace> DocumentCMS::getDocumentColorSpace() const
+{
+    if (!_document_space) {
+        static auto rgb = Manager::get().find(Space::Type::RGB);
+        auto space = _document->getRoot()->getColorSpace();
+        _document_space = space ? space : rgb;
+    }
+    return _document_space;
+}
+
+bool DocumentCMS::setDocumentColorSpace(std::shared_ptr<Space::AnySpace> const &space)
+{
+    if (_document->getRoot()->setColorSpace(space)) {
+        _document->ensureUpToDate();
+        return true;
+    }
+    return false;
+}
+
+/**
+ * Remove any cached data as the properties of the color space settings has changed.
+ */
+void DocumentCMS::invalidateCaches()
+{
+    _document_space.reset();
 }
 
 } // namespace Inkscape::Colors

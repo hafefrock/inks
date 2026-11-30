@@ -56,16 +56,17 @@ public:
     // Information about the color set's meta data
     Space::Components const &getComponents() const;
     std::shared_ptr<Space::AnySpace> const getSpaceConstraint() const { return _space_constraint; }
+    std::shared_ptr<Space::AnySpace> const getSingleSpace() const { return _single_space; }
     std::optional<bool> const getAlphaConstraint() const { return _alpha_constraint; }
 
     // Set and get a single color (i.e. not a list of colors)
-    bool set(Color const &color);
+    bool set(Color const &color, bool keep_space = true);
     std::optional<Color> get() const;
     void clear();
 
     // Control the list of colors by id
     std::optional<Color> get(std::string const &id) const;
-    bool set(std::string id, Color const &color);
+    bool set(std::string id, Color const &color, bool keep_space = true);
 
     // Change the colors in some way and send signals
     unsigned setAll(ColorSet const &other);
@@ -86,8 +87,9 @@ public:
     std::shared_ptr<Space::AnySpace> getBestSpace() const;
 
     bool isValid(const Space::Component& component) const;
+    bool isSingleSpace() const { return _single_space || _space_constraint; }
 private:
-    bool _set(std::string const &id, Color const &color);
+    bool _set(std::string const &id, Color const &color, bool keep_space);
     void colors_changed();
     void colors_cleared();
 
@@ -97,6 +99,7 @@ private:
     std::unordered_map<std::string, size_t> _colors_index;
 
     // Constraints can only be set up at construction so are immutable.
+    std::shared_ptr<Space::AnySpace> _single_space; // Used to speed up single space color set use
     std::shared_ptr<Space::AnySpace> const _space_constraint;
     std::optional<bool> const _alpha_constraint;
 
