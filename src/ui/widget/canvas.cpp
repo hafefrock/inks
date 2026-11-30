@@ -661,7 +661,7 @@ void CanvasPrivate::launch_redraw()
         pi.pages.emplace_back(rect);
     });
 
-    graphics->set_colours(page, desk, shadow);
+    graphics->set_colours(q->apply_color_mode(page), q->apply_color_mode(desk), shadow);
     graphics->set_shadow_size(shadow_width);
     graphics->set_background_in_stores(background_in_stores_required());
 
@@ -740,8 +740,8 @@ void CanvasPrivate::launch_redraw()
     rd.render_time_limit = prefs.render_time_limit;
     rd.numthreads = get_numthreads();
     rd.background_in_stores_required = background_in_stores_required();
-    rd.page = page;
-    rd.desk = desk;
+    rd.page = q->apply_color_mode(page);
+    rd.desk = q->apply_color_mode(desk);
     rd.debug_framecheck = prefs.debug_framecheck;
     rd.debug_show_redraw = prefs.debug_show_redraw;
 
@@ -1798,10 +1798,29 @@ void Canvas::set_render_mode(RenderMode mode)
 
 void Canvas::set_color_mode(ColorMode mode)
 {
+    if (mode == _color_mode) return;
     _color_mode = mode;
     if (_drawing) {
         _drawing->setColorMode(_color_mode);
     }
+    // The page and desk colours are drawn by the canvas, not the drawing, so must be redrawn too.
+    if (get_realized()) redraw_all();
+    queue_draw();
+}
+
+/**
+ * Return a page or desk colour as displayed, i.e. converted to greyscale in greyscale mode.
+ */
+uint32_t Canvas::apply_color_mode(uint32_t rgba) const
+{
+    if (_color_mode != ColorMode::GRAYSCALE || _render_mode == RenderMode::OUTLINE || !_drawing) {
+        return rgba;
+    }
+    // Apply the drawing's greyscale matrix to the opaque colour, then restore the original alpha,
+    // which here controls the amount of checkerboard rather than transparency.
+    uint32_t const argb = 0xff000000 | (rgba >> 8);
+    uint32_t const grey = _drawing->grayscaleMatrix()(argb);
+    return (grey << 8) | SP_RGBA32_A_U(rgba);
 }
 
 void Canvas::set_split_mode(SplitMode mode)

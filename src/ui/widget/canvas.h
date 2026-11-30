@@ -94,6 +94,7 @@ public:
     Inkscape::RenderMode get_render_mode() const { return _render_mode; }
     Inkscape::ColorMode  get_color_mode()  const { return _color_mode; }
     Inkscape::SplitMode  get_split_mode()  const { return _split_mode; }
+    uint32_t apply_color_mode(uint32_t rgba) const;
     void set_clip_to_page_mode(bool clip);
     void set_antialiasing_enabled(bool enabled);
 

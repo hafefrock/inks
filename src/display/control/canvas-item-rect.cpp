@@ -240,7 +240,8 @@ void CanvasItemRect::_render(Inkscape::CanvasItemBuffer &buf) const
 
     // Draw fill
     if (SP_RGBA32_A_U(_fill) > 0 && !buf.outline_pass) {
-        ink_cairo_set_source_color(buf.cr, Colors::Color(_fill));
+        auto const fill = _is_page ? get_canvas()->apply_color_mode(_fill) : _fill;
+        ink_cairo_set_source_color(buf.cr, Colors::Color(fill));
         buf.cr->fill_preserve();
     }
 
