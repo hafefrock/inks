@@ -1798,13 +1798,15 @@ void Canvas::set_render_mode(RenderMode mode)
 
 void Canvas::set_color_mode(ColorMode mode)
 {
-    if (mode == _color_mode) return;
+    if (mode == _color_mode)
+        return;
     _color_mode = mode;
     if (_drawing) {
         _drawing->setColorMode(_color_mode);
     }
     // The page and desk colours are drawn by the canvas, not the drawing, so must be redrawn too.
-    if (get_realized()) redraw_all();
+    if (get_realized())
+        redraw_all();
     queue_draw();
 }
 
