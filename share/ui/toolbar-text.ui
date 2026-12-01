@@ -140,10 +140,6 @@
       </object>
     </child>
     <child>
-      <object class="GtkBox" id="unit_menu_box">
-      </object>
-    </child>
-    <child>
       <object class="GtkSeparator">
       </object>
     </child>
