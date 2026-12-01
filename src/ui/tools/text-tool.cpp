@@ -719,8 +719,8 @@ bool TextTool::root_handler(CanvasEvent const &event)
             // Windows Alt codes: holding Alt while typing digits on the keypad composes a character,
             // which arrives through the input method once Alt is released. The digit presses
             // themselves must neither kern the text nor reach Alt+Keypad shortcuts.
-            if ((text || nascent_object) && mod_alt_only(event) &&
-                group0_keyval >= GDK_KEY_KP_0 && group0_keyval <= GDK_KEY_KP_9) {
+            if ((text || nascent_object) && mod_alt_only(event) && group0_keyval >= GDK_KEY_KP_0 &&
+                group0_keyval <= GDK_KEY_KP_9) {
                 ret = true;
                 return;
             }
