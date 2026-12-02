@@ -44,7 +44,8 @@
   <menu id="statusbar-rotate-menu"></menu>
   <object class="GtkBox" id="statusbar">
     <property name="name">Statusbar</property>
-    <property name="margin-end">15</property>
+    <property name="margin-start">4</property>
+    <property name="margin-end">4</property>
     <child>
       <object class="GtkBox" id="statusbar-selected-style">
         <property name="halign">center</property>
