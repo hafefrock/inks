@@ -299,7 +299,7 @@ if(NOT CAIRO_FOUND)
     ExternalProject_Add(cairo_ext
         URL https://cairographics.org/releases/cairo-1.18.6.tar.xz
         URL_HASH SHA256=1c767308174337a74694da0f3ec069c271452163a1ef4540964c50c301f157d4
-        CONFIGURE_COMMAND meson setup . ../cairo_ext -Dfontconfig=enabled -Dfreetype=enabled --prefix=${CMAKE_CURRENT_BINARY_DIR}/deps-cairo --libdir lib
+        CONFIGURE_COMMAND meson setup . ../cairo_ext -Dfontconfig=enabled -Dfreetype=enabled --prefix=${CMAKE_CURRENT_BINARY_DIR}/deps-cairo --libdir lib --buildtype release
         BUILD_COMMAND meson compile
         INSTALL_COMMAND meson install
         STEP_TARGETS install
@@ -332,7 +332,7 @@ else()
         URL https://download.gnome.org/sources/glibmm/2.78/glibmm-2.78.1.tar.xz
         URL_HASH SHA256=f473f2975d26c3409e112ed11ed36406fb3843fa975df575c22d4cb843085f61
         DOWNLOAD_EXTRACT_TIMESTAMP TRUE
-        CONFIGURE_COMMAND meson setup --libdir lib . ../glibmm --prefix=${CMAKE_CURRENT_BINARY_DIR}/deps
+        CONFIGURE_COMMAND meson setup --libdir lib . ../glibmm --prefix=${CMAKE_CURRENT_BINARY_DIR}/deps --buildtype release
         BUILD_COMMAND meson compile
         INSTALL_COMMAND meson install
     )
@@ -353,7 +353,7 @@ else()
         URL https://download.gnome.org/sources/gtkmm/4.14/gtkmm-4.14.0.tar.xz
         URL_HASH SHA256=9350a0444b744ca3dc69586ebd1b6707520922b6d9f4f232103ce603a271ecda
         DOWNLOAD_EXTRACT_TIMESTAMP TRUE
-        CONFIGURE_COMMAND meson setup --libdir lib . ../gtkmm --prefix=${CMAKE_CURRENT_BINARY_DIR}/deps
+        CONFIGURE_COMMAND meson setup --libdir lib . ../gtkmm --prefix=${CMAKE_CURRENT_BINARY_DIR}/deps --buildtype release
         BUILD_COMMAND meson compile
         INSTALL_COMMAND meson install
     )

@@ -183,7 +183,7 @@ Glib::ustring FontFactory::GetUIStyleString(PangoFontDescription const *fontDesc
 
         // Unsetting family causes "Normal" to be returned if all other values are default.
         if (style == "Normal") {
-            style == "";
+            style = "";
         }
 
         pango_font_description_free(fontDescrCopy);

@@ -233,9 +233,9 @@ uint32_t compose_tag(Glib::ustring tag_name) {
     }
 
     return
-        tag_name[0] << 24 +
-        tag_name[1] << 16 +
-        tag_name[2] <<  8 +
+        (tag_name[0] << 24) +
+        (tag_name[1] << 16) +
+        (tag_name[2] <<  8) +
         tag_name[3];
 }
 

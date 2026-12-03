@@ -76,7 +76,7 @@ std::string font_name(hb_face_t* hb_face) {
     char font_name_c[MAX_NAME_CHAR] = {};
     hb_ot_name_get_utf8 (hb_face, HB_OT_NAME_ID_FONT_FAMILY, hb_language_get_default(), &max_name_char, font_name_c);
     std::string font_name = "unknown";
-    if (font_name_c) {
+    if (strlen(font_name_c)) {
         font_name = font_name_c;
     }
     return font_name;

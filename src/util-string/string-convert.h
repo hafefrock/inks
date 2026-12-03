@@ -10,12 +10,6 @@
 
 namespace Inkscape {
 
-// Convert UTF8-encoded string to wide-character string
-std::wstring utf8_to_wstring(std::string const &str);
-
-// Convert null-terminated wide string to UTF8-encoded string
-std::string wstring_to_utf8(wchar_t const *wstr);
-
 // Convert single Unicode character into UTF8-encoded string
 std::string unicode_char_to_utf8(uint32_t unicode);
 
