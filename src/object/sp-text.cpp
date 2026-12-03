@@ -89,6 +89,7 @@ void SPText::build(SPDocument *doc, Inkscape::XML::Node *repr) {
     SPItem::build(doc, repr);
     css = nullptr;
     this->readAttr(SPAttr::SODIPODI_LINESPACING);    // has to happen after the styles are read
+    this->rebuildLayout();
 }
 
 void SPText::release()
@@ -188,11 +189,6 @@ void SPText::update(SPCtx *ctx, guint flags) {
                 }
             }
         }
-
-        /* fixme: It is not nice to have it here, but otherwise children content changes does not work */
-        /* fixme: Even now it may not work, as we are delayed */
-        /* fixme: So check modification flag everywhere immediate state is used */
-        this->rebuildLayout();
 
         Geom::OptRect paintbox = this->geometricBounds();
 

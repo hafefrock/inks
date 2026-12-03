@@ -111,8 +111,6 @@ void DrawingGlyphs::setGlyph(std::shared_ptr<FontInstance> font, unsigned int gl
             has_layers = font->FontHasLayers();
             has_paint  = font->FontHasPaint();
 
-            font_descr = pango_font_description_to_string(font->get_descr());
-
             // std::cout << "DrawingGlyphs::setGlyph: " << std::setw(6) << glyph
             //           << "  " << font->getUnicodeName(glyph)
             //           << "  design_units: " << design_units
@@ -646,7 +644,6 @@ unsigned DrawingText::_renderItem(DrawingContext &dc, RenderContext &rc, Geom::I
             if (debug_color_fonts) {
                 std::cout << "DrawingText::_renderItem: "
                           << std::setw(6) << g->_glyph
-                          << "  " << std::setw(20) << (g->font_descr ? g->font_descr : " No font description!!")
                           << "   Design units: " << g->design_units
                           << "  svg: "     << std::boolalpha << g->has_svg
                           << "  png: "     << std::boolalpha << g->has_png
