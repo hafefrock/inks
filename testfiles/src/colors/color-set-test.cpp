@@ -272,6 +272,45 @@ TEST(ColorSetTest, getCmykAverage)
     EXPECT_EQ(colors.getAverage().toString(), "device-cmyk(0.25 0.75 0.5 0.1)");
 }
 
+TEST(ColorSetTest, isSingleSpace)
+{
+    auto colors = ColorSet({}, false);
+
+    ASSERT_FALSE(colors.isSingleSpace());
+    ASSERT_FALSE(colors.getSingleSpace());
+    colors.set("c1", *Color::parse("#ff0"));
+    ASSERT_TRUE(colors.isSingleSpace());
+    ASSERT_EQ(colors.getSingleSpace()->getName(), "RGB");
+
+    colors.set("c1", *Color::parse("#fff"));
+    ASSERT_TRUE(colors.isSingleSpace());
+    ASSERT_EQ(colors.getSingleSpace()->getName(), "RGB");
+
+    colors.set("c2", *Color::parse("#00f"));
+    ASSERT_TRUE(colors.isSingleSpace());
+    ASSERT_EQ(colors.getSingleSpace()->getName(), "RGB");
+
+    colors.set("c3", *Color::parse("hsl(180,100,100)"));
+    ASSERT_FALSE(colors.isSingleSpace());
+    ASSERT_FALSE(colors.getSingleSpace());
+
+    // Overwrite color space, this makes colors technically single space, but this flag is still dirty
+    colors.set("c3", *Color::parse("#00f"), false);
+    ASSERT_FALSE(colors.isSingleSpace());
+    ASSERT_FALSE(colors.getSingleSpace());
+
+    colors.clear();
+    ASSERT_FALSE(colors.isSingleSpace());
+    ASSERT_FALSE(colors.getSingleSpace());
+
+    // Overwrite color values, but keep_space and the single space flag should be maintained
+    colors.set("c1", *Color::parse("#ff0"));
+    colors.set("c2", *Color::parse("#ff0"));
+    colors.set("c2", *Color::parse("hsl(180,100,100)"), true);
+    ASSERT_TRUE(colors.isSingleSpace());
+    ASSERT_EQ(colors.getSingleSpace()->getName(), "RGB");
+}
+
 } // namespace
 
 /*

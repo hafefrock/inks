@@ -1612,18 +1612,30 @@ void SPIColorInterpolation::read(gchar const *str)
         Glib::ustring unquoted_str = str;
         // Required for profile name containing a period (e.g., "CASIO-COMPUTER-CO.-LTD")
         css_unquote(unquoted_str);
+        _read(unquoted_str);
+    }
+}
 
-        if (canHaveCMS()) {
-            _color_space = getCMS().findSvgColorSpace(unquoted_str.c_str());
-        } else {
-            _color_space = Colors::Manager::get().findSvgColorSpace(unquoted_str.c_str());
-        }
+void SPIColorInterpolation::_read(Glib::ustring unquoted_str) const
+{
+    if (canHaveCMS()) {
+        _color_space = getCMS().findSvgColorSpace(unquoted_str.c_str());
+    } else {
+        _color_space = Colors::Manager::get().findSvgColorSpace(unquoted_str.c_str());
+    }
+    if (_color_space) {
+        _value.reset();
+    } else {
+        _value = unquoted_str;
     }
 }
 
 const Glib::ustring SPIColorInterpolation::get_value() const
 {
-    return _color_space ? _color_space->getSvgName() : "";
+    if (_color_space) {
+        return _color_space->getSvgName();
+    }
+    return _value ? *_value : "";
 }
 
 void SPIColorInterpolation::cascade(const SPIBase* const parent)

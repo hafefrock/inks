@@ -93,6 +93,11 @@ TEST(ColorsSpacesRgb, isDirect)
     ASSERT_TRUE(std::dynamic_pointer_cast<Space::ProfileSpace<true>>(Manager::get().find(RGB)));
 }
 
+TEST(ColorsSpacesRgb, getBestPicker)
+{
+    ASSERT_EQ(Manager::get().find(RGB)->getBestPicker()->getName(), "HSL");
+}
+
 /*TEST(ColorsSpacesRgb, colorVarFallback)
 {
     auto &cm = Manager::get();

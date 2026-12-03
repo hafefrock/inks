@@ -161,9 +161,11 @@ ColorPickerPanelImpl::ColorPickerPanelImpl(Space::Type space, PlateType type, st
     set_column_spacing(0);
 
     // list available color space types
-    for (auto&& meta : Manager::get().spaces(Space::Traits::Picker)) {
-        _spaces.add_row(meta->getIcon(), _(meta->getShortName().c_str()), int(meta->getType()));
-    }
+    for (auto&& picker : Manager::get().pickers()) {
+        if (auto space = Manager::get().find(picker->getType())) {
+            _spaces.add_row(picker->getIconName(), _(picker->getName().c_str()), space->getId());
+        }
+     }
     _spaces.refilter();
     _spaces.set_tooltip_text(_("Select color picker type"));
     // Important: add "regular" class to render non-symbolic color icons;

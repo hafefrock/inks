@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 /*
- * Manager - Look after all a document's icc profiles.
+ * Colors::Manager - Look after the systems in built color spaces
  *
- * Copyright 2023 Martin Owens <doctormo@geek-2.com>
+ * Copyright 2023-2026
+ *    * Martin Owens <doctormo@geek-2.com>
  *
  * Released under GNU GPL v2+, read the file 'COPYING' for more information.
  */
@@ -13,10 +14,10 @@
 #include <glib.h>
 
 #include "colors/color.h"
-#include "colors/parser.h"
 
 // Each Internal space should be imported here.
 #include "spaces/alpha.h"
+#include "spaces/cms.h"
 #include "spaces/cmyk.h"
 #include "spaces/gray.h"
 #include "spaces/hsl.h"
@@ -33,49 +34,64 @@
 #include "spaces/oklch.h"
 #include "spaces/rgb.h"
 #include "spaces/xyz.h"
-#include "util/reference.h"
 
 namespace Inkscape::Colors {
 
 Manager::Manager()
 {
-    // Regular SVG 1.1 Colors
-    addSpace(new Space::RGB());
-    addSpace(new Space::NamedColor());
+    // SVG 1.1, Color module 4 and 5 support (can be output as CSS string)
+    auto hsl   = addSpace(new Space::HSL());
+    auto rgb   = addSpace(new Space::RGB(),        {}, hsl);
+                 addSpace(new Space::NamedColor(), {}, hsl);
+    auto hsv   = addSpace(new Space::HSV());
+    auto cmyk  = addSpace(new Space::DeviceCMYK());
+    auto oklch = addSpace(new Space::OkLch());
+    auto oklab = addSpace(new Space::OkLab());
+    auto lab   = addSpace(new Space::Lab(),        {}, hsl);
+                 addSpace(new Space::LinearRGB(),  {}, hsl);
+                 addSpace(new Space::XYZ(),        {}, hsl);
+                 addSpace(new Space::XYZ50(),      {}, hsl);
+                 addSpace(new Space::Lch(),        {}, hsl);
 
-    // Color module 4 and 5 support
-    addSpace(new Space::DeviceCMYK());
-    addSpace(new Space::Gray());
-    addSpace(new Space::HSL());
-    addSpace(new Space::HSLuv());
-    addSpace(new Space::HSV());
-    addSpace(new Space::Lab());
-    addSpace(new Space::LinearRGB());
-    addSpace(new Space::Lch());
-    addSpace(new Space::Luv());
-    addSpace(new Space::OkHsl());
-    addSpace(new Space::OkHsv());
-    addSpace(new Space::OkLab());
-    addSpace(new Space::OkLch());
-    addSpace(new Space::XYZ());
-    addSpace(new Space::XYZ50());
+    // Non-CSS color spaces, used as color-pickers and hopefully future CSS support
+    auto okhsl = addSpace(new Space::OkHsl(), oklch, {});
+    auto hsluv = addSpace(new Space::HSLuv(), oklch, {});
+                 addSpace(new Space::OkHsv(), oklch, okhsl);
+                 addSpace(new Space::Luv(),   lab,   hsluv);
 
     // Image rendering spaces
-    addSpace(new Space::Alpha());
+    addSpace(new Space::Gray(), rgb, rgb);
+    addSpace(new Space::Alpha(), rgb, rgb);
+
+    // Color pickers, not all spaces can be picked by users directed
+    addPicker(hsl, Space::Type::HSL);
+    addPicker(hsv, Space::Type::HSV);
+    addPicker(cmyk, Space::Type::NONE);
+    addPicker(hsluv, Space::Type::HSLUV);
+    addPicker(okhsl, Space::Type::OKHSL);
+    addPicker(oklch, Space::Type::OKHSL);
+    // Empty CMS space which is just for registering a color picker type
+    addPicker(std::make_shared<Space::CMS>("cms", 0), Space::Type::NONE);
 }
 
 /**
  * Add the given space and assume ownership over it.
  *
  * @arg space - A pointer to the new Color Space object.
- * @arg svg_matches - A list of matching strings for looking up this space as an attribute, first item is used in output.
+ * @arg output - A different space used to output this space to a string (data loss expected)
+ * @arg picker - A different space used as the default picker for this space.
  *
- * @returns The shared ptr which is now a global that can be used everywhere.
  */
-std::shared_ptr<Space::AnySpace> Manager::addSpace(Space::AnySpace *space)
+std::shared_ptr<Space::AnySpace> Manager::addSpace(Space::AnySpace *space, std::shared_ptr<Space::AnySpace> output, std::shared_ptr<Space::AnySpace> picker)
 {
     if (find(space->getType())) {
         throw ColorError("Can not add the same color space twice.");
+    }
+    if (output) {
+        space->setOutputFormat(output);
+    }
+    if (picker) {
+        space->setBestPicker(picker);
     }
     _spaces.emplace_back(space);
     for (auto &match : space->getSvgNames()) {
@@ -88,23 +104,17 @@ std::shared_ptr<Space::AnySpace> Manager::addSpace(Space::AnySpace *space)
 }
 
 /**
- * Removes the given space from the list of available spaces.
+ * Add the given space as a template for a color picker, allowing the user to choose
+ * colors using this color space format in the user interface.
+ *
+ * These pickers are actually categories, but for most of all of the pickers there
+ * is a one to one correspondence between the internal color space and the picker.
+ *
+ * Only for CMS spaces so far would the same picker be used for multiple spaces.
  */
-bool Manager::removeSpace(std::shared_ptr<Space::AnySpace> space)
+void Manager::addPicker(std::shared_ptr<Space::AnySpace> space, Space::Type wheel)
 {
-    std::erase_if(_svg_names_lookup, [space](const auto& item)
-    {
-        return item.second == space;
-    });
-    return std::erase(_spaces, space);
-}
-
-std::vector<std::shared_ptr<Space::AnySpace>> Manager::spaces(Space::Traits traits) {
-    std::vector<std::shared_ptr<Space::AnySpace>> out;
-    std::copy_if(_spaces.begin(), _spaces.end(), std::back_inserter(out), [=](auto& p) {
-        return (p->getComponents().traits() & traits) != Space::Traits::None;
-    });
-    return out;
+    _pickers.emplace_back(new Picker(space->getType(), wheel, space->getName(), space->getIcon()));
 }
 
 /**
@@ -143,6 +153,25 @@ std::shared_ptr<Space::AnySpace> Manager::findSvgColorSpace(std::string const &i
         return it->second;
     }
     return {};
+}
+
+/**
+ * Find any color space by a unique integer id attached at creation time. Used for
+ * some historical data-model driven UI which can't use void pointers.
+ */
+std::shared_ptr<Space::AnySpace> Manager::findById(int id) const
+{
+    auto it = std::find_if(_spaces.begin(), _spaces.end(), [id](auto &v) { return v->getId() == id; });
+    return it != _spaces.end() ? *it : nullptr;
+}
+
+/**
+ * Finds the color picker with this color type, there should only ever be one
+ */
+std::shared_ptr<Picker> Manager::findPicker(Space::Type type) const
+{
+    auto it = std::find_if(_pickers.begin(), _pickers.end(), [type](auto &v) { return v->getType() == type; });
+    return it != _pickers.end() ? *it : nullptr;
 }
 
 } // namespace Inkscape::Colors

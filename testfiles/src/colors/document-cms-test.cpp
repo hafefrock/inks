@@ -41,7 +41,6 @@ protected:
         auto &cms = Inkscape::Colors::CMS::System::get();
         cms.clearDirectoryPaths();
         cms.addDirectoryPath(icc_dir, false);
-        cms.refreshProfiles();
 
         // Load the test svg file with a bunch of icc profiles
         doc = SPDocument::createNewDoc(getDocFilename().c_str());
@@ -59,7 +58,7 @@ TEST_F(ColorDocumentCMSObjsTest, loadDocument)
     auto &cm = Manager::get();
     auto &tr = doc->getDocumentCMS();
 
-    ASSERT_FALSE(tr.getSpace("nonsense"));
+    ASSERT_FALSE(tr.getSpaceByName("nonsense"));
 
     // Internal spaces
     ASSERT_TRUE(cm.find(Space::Type::CSSNAME));
@@ -67,9 +66,9 @@ TEST_F(ColorDocumentCMSObjsTest, loadDocument)
     ASSERT_TRUE(cm.find(Space::Type::HSL));
 
     // Document icc profiles
-    ASSERT_TRUE(tr.getSpace("grb"));
-    ASSERT_TRUE(tr.getSpace("cmyk-rcm"));
-    ASSERT_TRUE(tr.getSpace("cmyk-acm"));
+    ASSERT_TRUE(tr.getSpaceByName("grb"));
+    ASSERT_TRUE(tr.getSpaceByName("cmyk-rcm"));
+    ASSERT_TRUE(tr.getSpaceByName("cmyk-acm"));
 
     ASSERT_TRUE(cm.find(Space::Type::CMYK));
     ASSERT_EQ(cm.find(Space::Type::CMYK)->getName(), "DeviceCMYK");
@@ -79,7 +78,7 @@ TEST_F(ColorDocumentCMSObjsTest, loadDocument)
 TEST_F(ColorDocumentCMSObjsTest, updateIntent)
 {
     auto &tr = doc->getDocumentCMS();
-    auto space = tr.getSpace("grb");
+    auto space = tr.getSpaceByName("grb");
     ASSERT_TRUE(space);
 
     auto cp = tr.getColorProfileForSpace(space);
@@ -93,17 +92,17 @@ TEST_F(ColorDocumentCMSObjsTest, updateIntent)
     ASSERT_EQ(cp->getRenderingIntent(), RenderingIntent::PERCEPTUAL);
     ASSERT_EQ(std::string(cp->getAttribute("rendering-intent")), "perceptual");
 
-    space = tr.getSpace("cmyk-acm");
+    space = tr.getSpaceByName("cmyk-acm");
     ASSERT_EQ(space->getIntent(), RenderingIntent::ABSOLUTE_COLORIMETRIC);
 
-    space = tr.getSpace("cmyk-rcm");
+    space = tr.getSpaceByName("cmyk-rcm");
     ASSERT_EQ(space->getIntent(), RenderingIntent::RELATIVE_COLORIMETRIC);
 }
 
 TEST_F(ColorDocumentCMSObjsTest, checkProfileName)
 {
     auto &tr = doc->getDocumentCMS();
-    auto space = tr.getSpace("grb");
+    auto space = tr.getSpaceByName("grb");
     auto profile = space->getProfile();
     {
         auto [name, exists] = tr.checkProfileName(*profile, RenderingIntent::PERCEPTUAL, "grb");
@@ -121,7 +120,7 @@ TEST_F(ColorDocumentCMSObjsTest, checkProfileName)
         EXPECT_EQ(name, "Swapped-Red-and-Green");
     }
     auto old = tr.attachProfileToDoc(*profile, ColorProfileStorage::LOCAL_ID, RenderingIntent::PERCEPTUAL);
-    ASSERT_TRUE(tr.getSpace(old));
+    ASSERT_TRUE(tr.getSpaceByName(old));
     {
         auto [name, exists] = tr.checkProfileName(*profile, RenderingIntent::PERCEPTUAL);
         EXPECT_TRUE(exists);
@@ -147,11 +146,11 @@ TEST_F(ColorDocumentCMSObjsTest, checkProfileName)
 TEST_F(ColorDocumentCMSObjsTest, createColorProfile)
 {
     auto &tr = doc->getDocumentCMS();
-    ASSERT_FALSE(tr.getSpace("C.icc"));
+    ASSERT_FALSE(tr.getSpaceByName("C.icc"));
 
     tr.attachProfileToDoc("C.icc", ColorProfileStorage::LOCAL_ID, RenderingIntent::AUTO);
-    ASSERT_TRUE(tr.getSpace("C.icc"));
-    auto space = tr.getSpace("C.icc");
+    ASSERT_TRUE(tr.getSpaceByName("C.icc"));
+    auto space = tr.getSpaceByName("C.icc");
 
     ASSERT_TRUE(space);
     ASSERT_EQ(space->getIntent(), RenderingIntent::AUTO);
@@ -163,17 +162,17 @@ TEST_F(ColorDocumentCMSObjsTest, deleteColorProfile)
     auto cp0 = doc->getObjectById("cp2");
     ASSERT_TRUE(cp0);
 
-    ASSERT_TRUE(tr.getSpace("cmyk-rcm"));
+    ASSERT_TRUE(tr.getSpaceByName("cmyk-rcm"));
     auto cp = tr.getColorProfileForSpace("cmyk-rcm");
     ASSERT_TRUE(cp);
     cp->deleteObject();
-    ASSERT_FALSE(tr.getSpace("cmyk-rcm"));
+    ASSERT_FALSE(tr.getSpaceByName("cmyk-rcm"));
 }
 
 TEST_F(ColorDocumentCMSObjsTest, cmsAddMultiple)
 {
     auto &tr = doc->getDocumentCMS();
-    auto space = tr.getSpace("grb");
+    auto space = tr.getSpaceByName("grb");
     ASSERT_TRUE(space);
     EXPECT_EQ(space->getType(), Space::Type::CMS);
     ASSERT_EQ(space->getComponentType(), Space::Type::RGB);
@@ -184,7 +183,7 @@ TEST_F(ColorDocumentCMSObjsTest, cmsParsingRGB)
 {
     auto &tr = doc->getDocumentCMS();
 
-    auto space = tr.getSpace("grb");
+    auto space = tr.getSpaceByName("grb");
     ASSERT_TRUE(space);
     EXPECT_TRUE(space->hasValidCmsProfile());
     EXPECT_EQ(space->getType(), Space::Type::CMS);
@@ -218,7 +217,7 @@ TEST_F(ColorDocumentCMSObjsTest, cmsParsingCMYK1)
 {
     auto &tr = doc->getDocumentCMS();
 
-    auto space = tr.getSpace("cmyk-rcm");
+    auto space = tr.getSpaceByName("cmyk-rcm");
     ASSERT_TRUE(space);
     EXPECT_TRUE(space->hasValidCmsProfile());
     EXPECT_EQ(space->getType(), Space::Type::CMS);
@@ -234,7 +233,7 @@ TEST_F(ColorDocumentCMSObjsTest, cmsParsingCMYK2)
 {
     auto &tr = doc->getDocumentCMS();
 
-    auto space = tr.getSpace("cmyk-acm");
+    auto space = tr.getSpaceByName("cmyk-acm");
     ASSERT_TRUE(space);
     EXPECT_TRUE(space->hasValidCmsProfile());
     EXPECT_EQ(space->getType(), Space::Type::CMS);
@@ -249,9 +248,9 @@ TEST_F(ColorDocumentCMSObjsTest, cmsParsingCMYK2)
 TEST_F(ColorDocumentCMSObjsTest, applyConversion)
 {
     auto &tr = doc->getDocumentCMS();
-    auto grb = tr.getSpace("grb");
-    auto rcm = tr.getSpace("cmyk-rcm");
-    auto acm = tr.getSpace("cmyk-acm");
+    auto grb = tr.getSpaceByName("grb");
+    auto rcm = tr.getSpaceByName("cmyk-rcm");
+    auto acm = tr.getSpaceByName("cmyk-acm");
     ASSERT_TRUE(grb);
     ASSERT_TRUE(rcm);
     ASSERT_TRUE(acm);
@@ -292,6 +291,26 @@ TEST_F(ColorDocumentCMSObjsTest, findSvgAttribute)
     EXPECT_TRUE(tr.findSvgColorSpace("linearRGB"));
 }
 
+TEST_F(ColorDocumentCMSObjsTest, getDocumentColorSpace)
+{
+    auto available = doc->getResourceList("iccprofile").size();
+    EXPECT_EQ(available, 3);
+
+    auto &tr = doc->getDocumentCMS();
+    EXPECT_EQ(tr.getDocumentColorSpace()->getName(), "cmyk-acm");
+
+    tr.setDocumentColorSpace(tr.getSpaceByName("grb"));
+    EXPECT_EQ(std::string(doc->getReprRoot()->attribute("style")), "color-interpolation:grb");
+    EXPECT_EQ(tr.getDocumentColorSpace()->getName(), "grb");
+
+    // No change in icc profile list
+    EXPECT_EQ(doc->getResourceList("iccprofile").size(), available);
+
+    tr.setDocumentColorSpace({});
+    EXPECT_FALSE(doc->getReprRoot()->attribute("style"));
+    EXPECT_EQ(tr.getDocumentColorSpace()->getName(), "RGB");
+}
+
 class ColorDocumentCMSDefsTest : public ColorDocumentCMSObjsTest
 {
     std::string const &getDocFilename() const override
@@ -318,7 +337,11 @@ TEST_F(ColorDocumentCMSDefsTest, loadDocument)
     auto color = stop->getColor();
 
     // Test the expected values actually return
+#if LCMS_VERSION >= 2180
     std::string expected = "#2b292a icc-color(Artifex-CMYK-SWOP-Profile, 0, 0, 0, 1)";
+#else
+    std::string expected = "#2c292a icc-color(Artifex-CMYK-SWOP-Profile, 0, 0, 0, 1)";
+#endif
     EXPECT_TRUE(tracker.parse(expected)->getSpace()->hasValidCmsProfile());
     EXPECT_EQ(tracker.parse(expected)->toString(), expected);
     EXPECT_EQ(color.toString(), expected);
@@ -330,6 +353,27 @@ TEST_F(ColorDocumentCMSDefsTest, loadDocument)
     EXPECT_NEAR(color[1], 0, 0.01);
     EXPECT_NEAR(color[2], 0, 0.01);
     EXPECT_NEAR(color[3], 1, 0.01);
+}
+
+TEST_F(ColorDocumentCMSDefsTest, getDocumentColorSpace)
+{
+    auto &tr = doc->getDocumentCMS();
+
+    auto space = tr.getDocumentColorSpace();
+    EXPECT_EQ(space->getName(), "RGB");
+
+    tr.setDocumentColorSpace(Colors::Manager::get().find("linearRGB"));
+    EXPECT_EQ(std::string(doc->getReprRoot()->attribute("style")), "color-interpolation:linearRGB");
+    EXPECT_EQ(tr.getDocumentColorSpace()->getName(), "linearRGB");
+
+    // TODO: Ensure linearRGB WAS NOT installed as an icc profile here
+
+    tr.setDocumentColorSpace(Colors::Manager::get().find("HSL"));
+    EXPECT_EQ(std::string(doc->getReprRoot()->attribute("style")), "color-interpolation:hsl");
+    EXPECT_EQ(tr.getDocumentColorSpace()->getName(), "HSL");
+
+    // TODO: Ensure HSL WAS NOT installed as an icc profile here
+
 }
 
 } // namespace

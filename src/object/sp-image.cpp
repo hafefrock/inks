@@ -262,7 +262,7 @@ void SPImage::update(SPCtx *ctx, unsigned int flags) {
 
             if (pb) {
                 if (color_profile) {
-                    if (auto cp = document->getDocumentCMS().getSpace(color_profile)) {
+                    if (auto cp = document->getDocumentCMS().getSpaceByName(color_profile)) {
                         pb->ensurePixelFormat(Inkscape::Pixbuf::PF_GDK);
                         // XXX TODO cp->transformToRGB(pb);
                     }

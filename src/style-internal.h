@@ -815,13 +815,26 @@ public:
     void cascade( const SPIBase* const parent ) override;
     void merge(   const SPIBase* const parent ) override;
 
-    std::shared_ptr<Inkscape::Colors::Space::AnySpace> const getInterpolationSpace() const { return _color_space; }
-    void setInterpolationSpace(std::shared_ptr<Inkscape::Colors::Space::AnySpace> space) { _color_space = space; }
+    std::shared_ptr<Inkscape::Colors::Space::AnySpace> const getInterpolationSpace() const {
+        // Load interpolation space late as icc aren't available on svg tag load.
+        if (!_color_space && _value) {
+            _read(_value->c_str());
+        }
+        return _color_space;
+    }
+    void setInterpolationSpace(std::shared_ptr<Inkscape::Colors::Space::AnySpace> space)
+    {
+        _color_space = space;
+        _value.reset();
+    }
 
     bool canHaveCMS() const;
     Inkscape::Colors::DocumentCMS const &getCMS() const;
 private:
-    std::shared_ptr<Inkscape::Colors::Space::AnySpace> _color_space;
+    void _read(Glib::ustring unquoted_str) const;
+
+    mutable std::shared_ptr<Inkscape::Colors::Space::AnySpace> _color_space;
+    mutable std::optional<Glib::ustring> _value;
 };
 
 // Normal maybe should be moved out as is done in other classes.
