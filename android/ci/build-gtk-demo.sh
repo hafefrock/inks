@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# Tahap 1: membangun APK contoh GTK4 (gtk4-demo) untuk arm64 dengan Pixiewood.
+# Tahap 1: membangun APK contoh GTK4 (gtk4-demo) dengan Pixiewood.
 # Meniru job "android:demo" di CI resmi GTK. Dijalankan di container debian:sid
 # oleh .github/workflows/android.yml. Hasil: $W/apk/*.apk
+#
+# Redmi A3 hanya menjalankan aplikasi 32-bit, sedangkan Pixiewood resmi hanya
+# mendukung aarch64 dan x86_64. Karena itu skrip ini menambahkan arsitektur
+# "armv7" (armeabi-v7a, 32-bit) ke Pixiewood. Build arm64 sudah terbukti jalan.
 set -euo pipefail
 
 : "${W:=/build}"
@@ -15,8 +19,12 @@ GTK_REF=462faf1f709f8b4381409f763ea9ffd432080ef2         # GNOME/gtk main
 PIXIEWOOD_REF=de3719725a8f6e3efe0f28203e803e7ce1904902   # sp1ritCS/gtk-android-builder, branch android36
 MINISTUDIO_REF=8c2901968b07245ad07c1b38270928a49a510765  # sp1ritCS/mini-studio
 APPID=org.gtk.Demo4
-ARCH=aarch64
-OUT_NAME=uji-gtk4-demo-arm64.apk
+ARCH="${ARCH:-armv7}"   # armv7 (32-bit) atau aarch64 (64-bit)
+case "$ARCH" in
+  armv7)   OUT_NAME=uji-gtk4-demo-armv7-32bit.apk ;;
+  aarch64) OUT_NAME=uji-gtk4-demo-arm64.apk ;;
+  *)       echo "ARCH tidak dikenal: $ARCH"; exit 1 ;;
+esac
 
 mkdir -p "$W"
 exec > >(tee -a "$LOG") 2>&1
@@ -47,6 +55,22 @@ cd "$W"
 fetch https://github.com/GNOME/gtk.git gtk "$GTK_REF"
 fetch https://github.com/sp1ritCS/gtk-android-builder.git pixiewood "$PIXIEWOOD_REF"
 fetch https://github.com/sp1ritCS/mini-studio.git mini-studio "$MINISTUDIO_REF"
+
+step "Tambahkan arsitektur armv7 (32-bit) ke Pixiewood"
+cat > "$W/pixiewood/prepare/arch/armv7.cross" <<'EOF'
+[constants]
+arch = 'armv7a'
+abi = 'armeabi-v7a'
+platform = 'androideabi'
+
+[host_machine]
+cpu_family = 'arm'
+cpu = 'armv7a'
+endian = 'little'
+EOF
+sed -i 's/Set::Scalar->new("aarch64", "x86_64")/Set::Scalar->new("aarch64", "x86_64", "armv7")/' "$W/pixiewood/pixiewood"
+grep -n 'Set::Scalar->new("aarch64"' "$W/pixiewood/pixiewood"
+grep -q '"armv7")' "$W/pixiewood/pixiewood" || { echo "Gagal menambahkan armv7 ke Pixiewood"; exit 1; }
 
 step "Pasang Android SDK dan NDK"
 bash -x "$W/gtk/.gitlab-ci/android-sdk.sh" > "$W/sdk.log" 2>&1 || { tail -n 80 "$W/sdk.log"; exit 1; }
