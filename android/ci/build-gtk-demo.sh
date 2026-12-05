@@ -89,6 +89,26 @@ PW="$W/pixiewood/pixiewood"
 step "pixiewood prepare"
 "$PW" -v prepare --release -s "$ANDROID_HOME" -a "$W/mini-studio" "$M"
 
+if [ "$ARCH" = armv7 ]; then
+  step "Tambalan khusus 32-bit"
+  # pixman: di ARM 32-bit Android, deteksi NEON memakai <cpu-features.h> dari
+  # pustaka cpufeatures NDK, yang tidak ikut di build ini. Arahkan ke jalur Linux biasa
+  # (membaca /proc/self/auxv), yang juga berlaku di Android.
+  found=0
+  for f in subprojects/pixman-*/pixman/pixman-arm.c; do
+    [ -f "$f" ] || continue
+    found=1
+    sed -i -E 's@^#elif[[:space:]]+defined[[:space:]]*\(?[[:space:]]*__ANDROID__.*$@#elif 0 /* tambalan: Android 32-bit pakai jalur linux (auxv) */@' "$f"
+    if ! grep -q '^#elif 0 /\* tambalan' "$f"; then
+      echo "Tambalan pixman gagal diterapkan di $f"
+      grep -n -E '^#[[:space:]]*(if|elif|else|endif)|cpu-features' "$f"
+      exit 1
+    fi
+    grep -n -E '^#elif 0|cpu-features' "$f"
+  done
+  [ "$found" = 1 ] || { echo "pixman-arm.c tidak ditemukan"; ls subprojects; exit 1; }
+fi
+
 step "pixiewood generate"
 "$PW" -v generate
 
