@@ -1,0 +1,800 @@
+[2683/3175] Compiling C object subprojects/pango/tests/test-shape.p/test-shape.c.o
+[2684/3175] Compiling C object subprojects/pango/tests/test-shape.p/test-common.c.o
+[2685/3175] Compiling C object subprojects/pango/tests/test-font.p/test-common.c.o
+[2686/3175] Compiling C object subprojects/pango/tests/testattributes.p/test-common.c.o
+[2687/3175] Compiling C++ object subprojects/pango/tests/cxx-test.p/cxx-test.cpp.o
+[2688/3175] Compiling C object subprojects/pango/tests/test-font.p/test-font.c.o
+[2689/3175] Compiling C object subprojects/pango/tests/testattributes.p/testattributes.c.o
+../../subprojects/pango/tests/testattributes.c:1293:30: warning: cast from 'PangoAttribute *' (aka 'struct _PangoAttribute *') to 'PangoAttrFloat *' (aka 'struct _PangoAttrFloat *') increases required alignment from 4 to 8 [-Wcast-align]
+ 1293 |                             ((PangoAttrFloat*)attr)->value);
+      |                              ^~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[2690/3175] Compiling C object subprojects/pango/tests/test-harfbuzz.p/test-harfbuzz.c.o
+[2691/3175] Compiling C object subprojects/pango/tests/test-break.p/test-common.c.o
+[2692/3175] Compiling C object subprojects/pango/tests/test-break.p/validate-log-attrs.c.o
+[2693/3175] Compiling C object subprojects/pango/tests/test-break.p/test-break.c.o
+[2694/3175] Compiling C object subprojects/pango/tests/testmisc.p/testmisc.c.o
+[2695/3175] Compiling C object subprojects/pango/tests/test-layout.p/test-layout.c.o
+[2696/3175] Compiling C object subprojects/pango/tests/test-layout.p/test-common.c.o
+[2697/3175] Compiling C object subprojects/pango/tests/testserialize.p/testserialize.c.o
+[2698/3175] Compiling C object subprojects/pango/tests/test-fonts.p/test-fonts.c.o
+[2699/3175] Compiling C object subprojects/pango/tests/test-no-fonts.p/test-no-fonts.c.o
+[2700/3175] Compiling C object subprojects/pango/tests/test-fonts.p/test-common.c.o
+[2701/3175] Compiling C object subprojects/pango/tests/test-layout2.p/test-layout2.c.o
+[2702/3175] Compiling C object subprojects/pango/tests/test-pangocairo-threads.p/test-pangocairo-threads.c.o
+[2703/3175] Compiling C object subprojects/pango/examples/cairosimple.p/cairosimple.c.o
+[2704/3175] Compiling C object subprojects/pango/examples/cairoshape.p/cairoshape.c.o
+[2705/3175] Compiling C object subprojects/libjpeg-turbo-3.1.1/src/tjunittest.p/tjutil.c.o
+[2706/3175] Compiling C object subprojects/pango/examples/cairotwisted.p/cairotwisted.c.o
+[2707/3175] Generating symbol file subprojects/libjpeg-turbo-3.1.1/src/libturbojpeg.so.p/libturbojpeg.so.symbols
+[2708/3175] Linking static target subprojects/gdk-pixbuf/gdk-pixbuf/pixops/libpixops.a
+[2709/3175] Compiling C object subprojects/libjpeg-turbo-3.1.1/src/tjunittest.p/md5_md5.c.o
+[2710/3175] Compiling C object subprojects/libjpeg-turbo-3.1.1/src/tjunittest.p/md5_md5hl.c.o
+[2711/3175] Compiling C object subprojects/gdk-pixbuf/gdk-pixbuf/pixops/timescale.p/timescale.c.o
+[2712/3175] Compiling C object subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-csource.p/gdk-pixbuf-csource.c.o
+[2713/3175] Compiling C object subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-pixdata.p/gdk-pixbuf-pixdata.c.o
+[2714/3175] Compiling C object subprojects/tiff-4.7.0/test/ascii_tag.p/ascii_tag.c.o
+[2715/3175] Compiling C object subprojects/tiff-4.7.0/test/custom_dir.p/custom_dir.c.o
+[2716/3175] Compiling C object subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-query-loaders.p/queryloaders.c.o
+[2717/3175] Compiling C object subprojects/tiff-4.7.0/test/defer_strile_loading.p/defer_strile_loading.c.o
+[2718/3175] Compiling C object subprojects/libjpeg-turbo-3.1.1/src/tjunittest.p/tjunittest.c.o
+[2719/3175] Compiling C object subprojects/tiff-4.7.0/test/defer_strile_writing.p/defer_strile_writing.c.o
+[2720/3175] Compiling C object subprojects/tiff-4.7.0/test/rewrite_tag.p/rewrite_tag.c.o
+[2721/3175] Compiling C object subprojects/tiff-4.7.0/test/test_append_to_strip.p/test_append_to_strip.c.o
+[2722/3175] Compiling C object subprojects/tiff-4.7.0/test/custom_dir_EXIF_231.p/custom_dir_EXIF_231.c.o
+[2723/3175] Compiling C object subprojects/tiff-4.7.0/test/test_signed_tags.p/test_signed_tags.c.o
+[2724/3175] Compiling C object subprojects/tiff-4.7.0/test/test_open_options.p/test_open_options.c.o
+[2725/3175] Compiling C object subprojects/tiff-4.7.0/test/testtypes.p/testtypes.c.o
+[2726/3175] Compiling C object subprojects/tiff-4.7.0/test/short_tag.p/short_tag.c.o
+[2727/3175] Compiling C object subprojects/tiff-4.7.0/test/short_tag.p/check_tag.c.o
+[2728/3175] Compiling C object subprojects/tiff-4.7.0/test/long_tag.p/check_tag.c.o
+[2729/3175] Compiling C object subprojects/tiff-4.7.0/test/long_tag.p/long_tag.c.o
+[2730/3175] Compiling C object subprojects/tiff-4.7.0/test/test_IFD_enlargement.p/test_IFD_enlargement.c.o
+[2731/3175] Compiling C object subprojects/tiff-4.7.0/test/strip_rw.p/strip_rw.c.o
+[2732/3175] Compiling C object subprojects/tiff-4.7.0/test/strip_rw.p/test_arrays.c.o
+[2733/3175] Compiling C object subprojects/tiff-4.7.0/test/strip_rw.p/strip.c.o
+[2734/3175] Compiling C object subprojects/tiff-4.7.0/test/raw_decode.p/raw_decode.c.o
+[2735/3175] Compiling C object 'subprojects/libepoxy/test/header guards.p/headerguards.c.o'
+[2736/3175] Compiling C object subprojects/tiff-4.7.0/test/test_directory.p/test_directory.c.o
+[2737/3175] Compiling C object 'subprojects/libepoxy/test/misc defines.p/miscdefines.c.o'
+[2738/3175] Compiling C object 'subprojects/libepoxy/test/khronos typedefs.p/khronos_typedefs_nonepoxy.c.o'
+[2739/3175] Compiling C object 'subprojects/libepoxy/test/khronos typedefs.p/khronos_typedefs.c.o'
+[2740/3175] Compiling C object subprojects/libepoxy/test/gl_version.p/gl_version.c.o
+[2741/3175] Generating symbol file gtk/libgtk-4.so.p/libgtk-4.so.symbols
+[2742/3175] Compiling C object testutils/libtestutils.a.p/testutils.c.o
+[2743/3175] Compiling C object testutils/libtestutils.a.p/diff_diffreg.c.o
+[2744/3175] Compiling C object gtk/compose/compose-parse.p/compose-parse.c.o
+[2745/3175] Compiling C object tools/gtk4-path-tool.p/gtk-path-tool.c.o
+[2746/3175] Compiling C object tools/gtk4-path-tool.p/gtk-path-tool-decompose.c.o
+[2747/3175] Compiling C object tools/gtk4-path-tool.p/gtk-path-tool-info.c.o
+[2748/3175] Compiling C object tools/gtk4-path-tool.p/gtk-path-tool-render.c.o
+[2749/3175] Compiling C object tools/gtk4-path-tool.p/gtk-path-tool-restrict.c.o
+[2750/3175] Compiling C object tools/gtk4-path-tool.p/gtk-path-tool-reverse.c.o
+[2751/3175] Compiling C object tools/gtk4-path-tool.p/gtk-path-tool-show.c.o
+[2752/3175] Compiling C object tools/gtk4-path-tool.p/gtk-path-tool-utils.c.o
+[2753/3175] Compiling C object tools/gtk4-path-tool.p/path-view.c.o
+[2754/3175] Compiling C object tools/gtk4-query-settings.p/gtk-query-settings.c.o
+[2755/3175] Compiling C object tools/gtk4-builder-tool.p/gtk-builder-tool.c.o
+[2756/3175] Compiling C object tools/gtk4-builder-tool.p/gtk-builder-tool-validate.c.o
+[2757/3175] Compiling C object tools/gtk4-builder-tool.p/gtk-builder-tool-enumerate.c.o
+[2758/3175] Compiling C object tools/gtk4-builder-tool.p/gtk-builder-tool-screenshot.c.o
+[2759/3175] Compiling C object tools/gtk4-builder-tool.p/gtk-builder-tool-preview.c.o
+[2760/3175] Compiling C object tools/gtk4-builder-tool.p/gtk-builder-tool-simplify.c.o
+[2761/3175] Compiling C object tools/gtk4-builder-tool.p/fake-scope.c.o
+[2762/3175] Compiling C object tools/gtk4-rendernode-tool.p/gtk-rendernode-tool.c.o
+[2763/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_background-blur.c.o
+[2764/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_compare.c.o
+[2765/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_benchmark.c.o
+[2766/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_copypaste.c.o
+[2767/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_cut.c.o
+[2768/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_cull.c.o
+[2769/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_diff.c.o
+[2770/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_extract.c.o
+[2771/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_load-icon.c.o
+[2772/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_info.c.o
+[2773/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_load-svg.c.o
+[2774/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_match.c.o
+[2775/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_opaque.c.o
+[2776/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_merge.c.o
+[2777/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_print.c.o
+[2778/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_render.c.o
+[2779/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_save.c.o
+[2780/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_show.c.o
+[2781/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_simplify.c.o
+[2782/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_strip.c.o
+[2783/3175] Compiling C object tools/gtk4-rendernode-tool.p/filters_texture.c.o
+[2784/3175] Compiling C object tools/gtk4-rendernode-tool.p/gtk-tool-utils.c.o
+[2785/3175] Compiling C object tools/gtk4-rendernode-tool.p/overlayconfig.c.o
+[2786/3175] Compiling C object tools/gtk4-rendernode-tool.p/rntcontext.c.o
+[2787/3175] Compiling C object tools/gtk4-rendernode-tool.p/rntfilter.c.o
+[2788/3175] Compiling C object tools/gtk4-image-tool.p/gtk-image-tool.c.o
+[2789/3175] Compiling C object tools/gtk4-rendernode-tool.p/.._testsuite_reftests_reftest-compare.c.o
+[2790/3175] Compiling C object tools/gtk4-image-tool.p/gtk-image-tool-info.c.o
+[2791/3175] Compiling C object tools/gtk4-image-tool.p/gtk-image-tool-compare.c.o
+[2792/3175] Compiling C object tools/gtk4-image-tool.p/gtk-image-tool-convert.c.o
+[2793/3175] Compiling C object tools/gtk4-image-tool.p/gtk-image-tool-play.c.o
+[2794/3175] Compiling C object tools/gtk4-image-tool.p/gtk-image-tool-relabel.c.o
+[2795/3175] Compiling C object tools/gtk4-image-tool.p/gtk-image-tool-show.c.o
+[2796/3175] Compiling C object tools/gtk4-image-tool.p/gtk-tool-utils.c.o
+[2797/3175] Compiling C object tools/gtk4-image-tool.p/.._testsuite_reftests_reftest-compare.c.o
+[2798/3175] Compiling C object tools/gtk4-update-icon-cache.p/.._gtk_gtkiconcachevalidator.c.o
+[2799/3175] Compiling C object tools/gtk4-update-icon-cache.p/updateiconcache.c.o
+[2800/3175] Compiling C object tools/gtk4-launch.p/gtk-launch.c.o
+[2801/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/meson-generated_.._gtkdemo_resources.c.o
+[2802/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/application_demo.c.o
+[2803/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/aspect_frame.c.o
+[2804/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/assistant.c.o
+[2805/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/builder.c.o
+[2806/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/badapple.c.o
+[2807/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/clipboard.c.o
+[2808/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/combobox.c.o
+[2809/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/compositing.c.o
+[2810/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/constraints.c.o
+[2811/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/constraints_interactive.c.o
+[2812/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/constraints_vfl.c.o
+[2813/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/constraints_builder.c.o
+[2814/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/css_accordion.c.o
+[2815/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/css_basics.c.o
+[2816/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/css_blendmodes.c.o
+[2817/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/css_multiplebgs.c.o
+[2818/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/css_pixbufs.c.o
+[2819/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/css_shadows.c.o
+[2820/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/cursors.c.o
+[2821/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/dialog.c.o
+[2822/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/drawingarea.c.o
+[2823/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/dnd.c.o
+[2824/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/editable_cells.c.o
+[2825/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/entry_completion.c.o
+[2826/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/entry_undo.c.o
+[2827/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/errorstates.c.o
+[2828/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/expander.c.o
+[2829/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/filtermodel.c.o
+[2830/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/fixed.c.o
+[2831/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/fishbowl.c.o
+[2832/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/fixed2.c.o
+[2833/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/flowbox.c.o
+[2834/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/fontrendering.c.o
+[2835/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/gears.c.o
+[2836/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/frames.c.o
+[2837/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/font_features.c.o
+[2838/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/gestures.c.o
+[2839/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/headerbar.c.o
+[2840/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/glarea.c.o
+[2841/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/hypertext.c.o
+[2842/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/iconscroll.c.o
+[2843/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/iconview.c.o
+[2844/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/iconview_edit.c.o
+[2845/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/image_filtering.c.o
+[2846/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/image_scaling.c.o
+[2847/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/images.c.o
+[2848/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/infobar.c.o
+[2849/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/layoutmanager.c.o
+[2850/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/links.c.o
+[2851/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/layoutmanager2.c.o
+[2852/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listbox.c.o
+[2853/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listbox_controls.c.o
+[2854/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_applauncher.c.o
+[2855/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/list_store.c.o
+[2856/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_clocks.c.o
+[2857/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_colors.c.o
+[2858/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_filebrowser.c.o
+[2859/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_minesweeper.c.o
+[2860/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_selections.c.o
+[2861/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_settings.c.o
+[2862/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_settings2.c.o
+[2863/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_ucd.c.o
+[2864/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_weather.c.o
+[2865/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/listview_words.c.o
+[2866/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/markup.c.o
+[2867/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/mask.c.o
+[2868/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/overlay.c.o
+[2869/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/overlay_decorative.c.o
+[2870/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/paint.c.o
+[2871/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/paintable.c.o
+[2872/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/paintable_animated.c.o
+[2873/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/paintable_emblem.c.o
+[2874/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/paintable_mediastream.c.o
+[2875/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/paintable_svg.c.o
+[2876/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/paintable_symbolic.c.o
+[2877/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/panes.c.o
+[2878/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/password_entry.c.o
+[2879/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/path_explorer_demo.c.o
+[2880/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/path_fill.c.o
+[2881/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/path_maze.c.o
+[2882/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/path_spinner.c.o
+[2883/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/path_sweep.c.o
+[2884/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/path_text.c.o
+[2885/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/path_walk.c.o
+[2886/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/peg_solitaire.c.o
+[2887/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/pickers.c.o
+[2888/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/printing.c.o
+[2889/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/read_more.c.o
+[2890/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/revealer.c.o
+[2891/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/rotated_text.c.o
+[2892/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/scale.c.o
+[2893/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/search_entry.c.o
+[2894/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/shadertoy.c.o
+[2895/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/shortcuts.c.o
+[2896/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/shortcut_triggers.c.o
+[2897/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/sidebar.c.o
+[2898/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/sizegroup.c.o
+[2899/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/sliding_puzzle.c.o
+[2900/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/snapping.c.o
+[2901/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/spinbutton.c.o
+[2902/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/spinner.c.o
+[2903/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/stack.c.o
+[2904/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/svg_widget.c.o
+[2905/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/tabs.c.o
+[2906/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/tagged_entry.c.o
+[2907/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/textmask.c.o
+[2908/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/textundo.c.o
+[2909/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/textview.c.o
+[2910/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/textscroll.c.o
+[2911/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/themes.c.o
+[2912/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/theming_style_classes.c.o
+[2913/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/transparent.c.o
+[2914/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/tree_store.c.o
+[2915/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/video_player.c.o
+[2916/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/pagesetup.c.o
+[2917/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/demochild.c.o
+[2918/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/demoimage.c.o
+[2919/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/demolayout.c.o
+[2920/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/demowidget.c.o
+[2921/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/demotaggedentry.c.o
+[2922/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/demo2layout.c.o
+[2923/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/demo2widget.c.o
+[2924/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/demo4widget.c.o
+[2925/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/filter_paintable.c.o
+[2926/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/four_point_transform.c.o
+[2927/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/fontplane.c.o
+[2928/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/fontify.c.o
+../../demos/gtk-demo/fontify.c:173:15: warning: enumeration value 'PANGO_ATTR_SKIP_INK' not explicitly handled in switch [-Wswitch-enum]
+  173 |       switch (attr->klass->type)
+      |               ^~~~~~~~~~~~~~~~~
+1 warning generated.
+[2929/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/graphwidget.c.o
+[2930/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/gtkfishbowl.c.o
+[2931/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/hsla.c.o
+[2932/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/language-names.c.o
+[2933/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/gtkshadertoy.c.o
+[2934/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/gtkgears.c.o
+[2935/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/imageview.c.o
+[2936/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/nodewidget.c.o
+[2937/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/main.c.o
+[2938/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/pixbufpaintable.c.o
+[2939/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/path_explorer.c.o
+[2940/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/script-names.c.o
+[2941/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/puzzlepiece.c.o
+[2942/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/singular_value_decomposition.c.o
+[2943/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/range-editor.c.o
+[2944/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/unicode-names.c.o
+[2945/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/settings-key.c.o
+[2946/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/component_filter.c.o
+[2947/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/suggestionentry.c.o
+[2948/3175] Compiling C object demos/gtk-demo/libgtk4-demo.so.p/minigraph.c.o
+[2949/3175] Compiling C object demos/gtk-demo/gtk4-demo-application.p/meson-generated_.._gtkdemo_resources.c.o
+[2950/3175] Compiling C object demos/node-editor/libgtk4-node-editor.so.p/meson-generated_.._node_editor_resources.c.o
+[2951/3175] Compiling C object demos/gtk-demo/gtk4-demo-application.p/application.c.o
+[2952/3175] Compiling C object demos/node-editor/libgtk4-node-editor.so.p/gtkrendererpaintable.c.o
+[2953/3175] Compiling C object demos/node-editor/libgtk4-node-editor.so.p/main.c.o
+[2954/3175] Compiling C object demos/node-editor/libgtk4-node-editor.so.p/node-editor-application.c.o
+[2955/3175] Compiling C object demos/widget-factory/gtk4-widget-factory.p/meson-generated_.._widgetfactory_resources.c.o
+[2956/3175] Linking static target subprojects/pcre2-10.46/libpcre2-posix.a
+[2957/3175] Linking static target subprojects/pcre2-10.46/libpcre2-16.a
+[2958/3175] Linking static target subprojects/pcre2-10.46/libpcre2-32.a
+[2959/3175] Linking target subprojects/pcre2-10.46/pcre2grep
+[2960/3175] Linking target subprojects/glib/glib/gtester
+[2961/3175] Linking target subprojects/glib/gobject/gobject-query
+[2962/3175] Linking target subprojects/glib/gthread/libgthread-2.0.so
+[2963/3175] Linking target subprojects/glib/gio/gio-launch-desktop
+[2964/3175] Linking target subprojects/glib/gio/gio
+[2965/3175] Linking target subprojects/glib/gio/gresource
+[2966/3175] Linking target subprojects/glib/gio/gio-querymodules
+[2967/3175] Linking target subprojects/glib/gio/glib-compile-schemas
+[2968/3175] Linking target subprojects/glib/gio/glib-compile-resources
+[2969/3175] Linking target subprojects/glib/gio/gsettings
+[2970/3175] Linking target subprojects/glib/gio/gdbus
+[2971/3175] Linking target subprojects/glib/gio/gapplication
+[2972/3175] Linking target subprojects/glib/girepository/gi-dump-types
+[2973/3175] Compiling C object demos/print-editor/gtk4-print-editor.p/print-editor.c.o
+[2974/3175] Compiling C object demos/node-editor/libgtk4-node-editor.so.p/node-editor-window.c.o
+[2975/3175] Linking target subprojects/glib/girepository/compiler/gi-compile-repository
+[2976/3175] Linking target subprojects/glib/girepository/decompiler/gi-decompile-typelib
+[2977/3175] Linking target subprojects/glib/girepository/inspector/gi-inspect-typelib
+[2978/3175] Linking target subprojects/libpng-1.6.49/pngtest
+[2979/3175] Linking target subprojects/harfbuzz/src/libharfbuzz-raster.so
+[2980/3175] Generating subprojects/harfbuzz/src/harfbuzz.cc with a custom command
+[2981/3175] Generating subprojects/harfbuzz/src/harfbuzz-subset.cc with a custom command
+[2982/3175] Linking target subprojects/harfbuzz/src/libharfbuzz-vector.so
+[2983/3175] Generating subprojects/harfbuzz/src/hb-gpu-fragment-glsl.hh with a custom command
+[2984/3175] Generating subprojects/harfbuzz/src/hb-gpu-vertex-glsl.hh with a custom command
+[2985/3175] Compiling C object demos/widget-factory/gtk4-widget-factory.p/widget-factory.c.o
+[2986/3175] Generating subprojects/harfbuzz/src/hb-gpu-fragment-wgsl.hh with a custom command
+[2987/3175] Generating subprojects/harfbuzz/src/hb-gpu-vertex-wgsl.hh with a custom command
+[2988/3175] Generating subprojects/harfbuzz/src/hb-gpu-fragment-msl.hh with a custom command
+[2989/3175] Generating subprojects/harfbuzz/src/hb-gpu-vertex-msl.hh with a custom command
+[2990/3175] Generating subprojects/harfbuzz/src/hb-gpu-fragment-hlsl.hh with a custom command
+[2991/3175] Generating subprojects/harfbuzz/src/hb-gpu-vertex-hlsl.hh with a custom command
+[2992/3175] Generating subprojects/harfbuzz/src/hb-gpu-draw-fragment-glsl.hh with a custom command
+[2993/3175] Generating subprojects/harfbuzz/src/hb-gpu-draw-fragment-wgsl.hh with a custom command
+[2994/3175] Generating subprojects/harfbuzz/src/hb-gpu-draw-fragment-msl.hh with a custom command
+[2995/3175] Generating subprojects/harfbuzz/src/hb-gpu-draw-fragment-hlsl.hh with a custom command
+[2996/3175] Generating subprojects/harfbuzz/src/hb-gpu-paint-fragment-glsl.hh with a custom command
+[2997/3175] Generating subprojects/harfbuzz/src/hb-gpu-paint-fragment-msl.hh with a custom command
+[2998/3175] Generating subprojects/harfbuzz/src/hb-gpu-paint-fragment-wgsl.hh with a custom command
+[2999/3175] Linking target subprojects/harfbuzz/src/libharfbuzz-gpu.so
+[3000/3175] Generating subprojects/harfbuzz/src/hb-gpu-paint-fragment-hlsl.hh with a custom command
+[3001/3175] Linking target subprojects/harfbuzz/src/libharfbuzz-gobject.so
+[3002/3175] Linking target subprojects/libxml2-2.12.6/xmllint
+[3003/3175] Linking target subprojects/libxml2-2.12.6/testdict
+[3004/3175] Linking target subprojects/fontconfig/src/fcarch
+[3005/3175] Generating subprojects/harfbuzz/src/harfbuzz-world.cc with a custom command
+[3006/3175] Linking target subprojects/fontconfig/fc-cache/fc-cache
+[3007/3175] Linking target subprojects/fontconfig/fc-cat/fc-cat
+[3008/3175] Linking target subprojects/fontconfig/fc-conflist/fc-conflist
+[3009/3175] Linking target subprojects/fontconfig/fc-list/fc-list
+[3010/3175] Linking target subprojects/fontconfig/fc-match/fc-match
+[3011/3175] Linking target subprojects/fontconfig/fc-pattern/fc-pattern
+[3012/3175] Linking target subprojects/fontconfig/fc-scan/fc-scan
+[3013/3175] Linking target subprojects/fontconfig/fc-query/fc-query
+[3014/3175] Linking target subprojects/fontconfig/fc-validate/fc-validate
+[3015/3175] Linking target subprojects/fontconfig/test/test_bz96676
+[3016/3175] Linking target subprojects/fontconfig/test/test_bz89617
+[3017/3175] Linking target subprojects/fontconfig/test/test_bz131804
+[3018/3175] Linking target subprojects/fontconfig/test/test_name_parse
+[3019/3175] Linking target subprojects/fontconfig/test/test_bz1744377
+[3020/3175] Linking target subprojects/fontconfig/test/test_bz106618
+[3021/3175] Linking target subprojects/fontconfig/test/test_issue180
+[3022/3175] Linking target subprojects/fontconfig/test/test_family_matching
+[3023/3175] Linking target subprojects/fontconfig/test/test_ptrlist
+[3024/3175] Linking target subprojects/fontconfig/test/test_bz106632
+[3025/3175] Linking target subprojects/fontconfig/test/test_issue107
+[3026/3175] Linking target subprojects/fontconfig/test/test_crbug1004254
+[3027/3175] Linking target subprojects/fontconfig/test/test_mt_fccfg
+[3028/3175] Linking target subprojects/fontconfig/test/test_gen_testcache
+[3029/3175] Generating subprojects/fontconfig/conf.d/35-lang-normalize.conf with a custom command
+[3030/3175] Linking target subprojects/pixman-0.44.2/test/oob-test
+[3031/3175] Linking target subprojects/pixman-0.44.2/test/infinite-loop
+[3032/3175] Copying file subprojects/fontconfig/test/out.expected
+[3033/3175] Linking target subprojects/pixman-0.44.2/test/trap-crasher
+[3034/3175] Copying file subprojects/fontconfig/doc/fontconfig-user.sgml
+[3035/3175] Linking target subprojects/pixman-0.44.2/test/fence-image-self-test
+[3036/3175] Copying file subprojects/fontconfig/doc/fontconfig-devel.sgml
+[3037/3175] Linking target subprojects/pixman-0.44.2/test/region-translate-test
+[3038/3175] Linking target subprojects/pixman-0.44.2/test/fetch-test
+[3039/3175] Linking target subprojects/pixman-0.44.2/test/a1-trap-test
+[3040/3175] Linking target subprojects/pixman-0.44.2/test/prng-test
+[3041/3175] Linking target subprojects/pixman-0.44.2/test/radial-invalid
+[3042/3175] Linking target subprojects/pixman-0.44.2/test/pdf-op-test
+[3043/3175] Linking target subprojects/pixman-0.44.2/test/combiner-test
+[3044/3175] Linking target subprojects/pixman-0.44.2/test/region-test
+[3045/3175] Linking target subprojects/pixman-0.44.2/test/scaling-crash-test
+[3046/3175] Linking target subprojects/pixman-0.44.2/test/alpha-loop
+[3047/3175] Linking target subprojects/pixman-0.44.2/test/scaling-helpers-test
+[3048/3175] Linking target subprojects/pixman-0.44.2/test/rotate-test
+[3049/3175] Linking target subprojects/pixman-0.44.2/test/alphamap
+[3050/3175] Linking target subprojects/pixman-0.44.2/test/gradient-crash-test
+[3051/3175] Linking target subprojects/pixman-0.44.2/test/matrix-test
+[3052/3175] Linking target subprojects/pixman-0.44.2/test/pixel-test
+[3053/3175] Linking target subprojects/pixman-0.44.2/test/filter-reduction-test
+[3054/3175] Linking target subprojects/pixman-0.44.2/test/composite-traps-test
+[3055/3175] Linking target subprojects/pixman-0.44.2/test/region-contains-test
+[3056/3175] Linking target subprojects/pixman-0.44.2/test/glyph-test
+[3057/3175] Linking target subprojects/pixman-0.44.2/test/solid-test
+[3058/3175] Linking target subprojects/pixman-0.44.2/test/cover-test
+[3059/3175] Linking target subprojects/pixman-0.44.2/test/stress-test
+[3060/3175] Linking target subprojects/pixman-0.44.2/test/blitters-test
+[3061/3175] Linking target subprojects/pixman-0.44.2/test/affine-test
+[3062/3175] Linking target subprojects/pixman-0.44.2/test/scaling-test
+[3063/3175] Linking target subprojects/pixman-0.44.2/test/composite
+[3064/3175] Linking target subprojects/pixman-0.44.2/test/tolerance-test
+[3065/3175] Linking target subprojects/pixman-0.44.2/test/thread-test
+[3066/3175] Linking target subprojects/pixman-0.44.2/test/radial-perf-test
+[3067/3175] Linking target subprojects/pixman-0.44.2/test/lowlevel-blt-bench
+[3068/3175] Linking target subprojects/pixman-0.44.2/test/check-formats
+[3069/3175] Linking target subprojects/pixman-0.44.2/test/scaling-bench
+[3070/3175] Linking target subprojects/cairo/util/cairo-script/csi-replay
+[3071/3175] Linking target subprojects/cairo/util/cairo-script/csi-exec
+[3072/3175] Linking target subprojects/pixman-0.44.2/test/affine-bench
+[3073/3175] Linking target subprojects/cairo/util/cairo-script/csi-trace
+[3074/3175] Linking target subprojects/pango/utils/pango-list
+[3075/3175] Linking target subprojects/pango/utils/pango-view
+[3076/3175] Linking target subprojects/pango/utils/pango-segmentation
+[3077/3175] Linking target subprojects/pango/tools/gen-script-for-lang
+[3078/3175] Linking target subprojects/pango/tests/test-skip-ink
+[3079/3175] Linking target subprojects/pango/tests/testboundaries
+[3080/3175] Linking target subprojects/pango/tests/test-coverage
+[3081/3175] Linking target subprojects/pango/tests/testboundaries_ucd
+[3082/3175] Linking target subprojects/pango/tests/testcolor
+[3083/3175] Linking target subprojects/pango/tests/testlanguage
+[3084/3175] Linking target subprojects/pango/tests/testscript
+[3085/3175] Linking target subprojects/pango/tests/testmatrix
+[3086/3175] Linking target subprojects/pango/tests/testtabs
+[3087/3175] Linking target subprojects/pango/tests/test-ot-tags
+[3088/3175] Linking target subprojects/pango/tests/test-font-data
+[3089/3175] Linking target subprojects/pango/tests/testiter
+[3090/3175] Linking target subprojects/pango/tests/testcontext
+[3091/3175] Linking target subprojects/pango/tests/test-bidi
+[3092/3175] Linking target subprojects/pango/tests/test-ellipsize
+[3093/3175] Linking target subprojects/pango/tests/markup-parse
+[3094/3175] Linking target subprojects/pango/tests/test-itemize
+[3095/3175] Linking target subprojects/pango/tests/test-shape
+[3096/3175] Linking target subprojects/pango/tests/test-font
+[3097/3175] Linking target subprojects/pango/tests/testattributes
+[3098/3175] Linking target subprojects/pango/tests/test-harfbuzz
+[3099/3175] Linking target subprojects/pango/tests/cxx-test
+[3100/3175] Linking target subprojects/pango/tests/test-break
+[3101/3175] Linking target subprojects/pango/tests/testmisc
+[3102/3175] Linking target subprojects/pango/tests/test-layout
+[3103/3175] Linking target subprojects/pango/tests/testserialize
+[3104/3175] Linking target subprojects/pango/tests/test-layout2
+[3105/3175] Linking target subprojects/pango/tests/test-no-fonts
+[3106/3175] Linking target subprojects/pango/tests/test-fonts
+[3107/3175] Linking target subprojects/pango/tests/test-pangocairo-threads
+[3108/3175] Linking target subprojects/pango/examples/cairoshape
+[3109/3175] Linking target subprojects/libjpeg-turbo-3.1.1/src/tjunittest
+[3110/3175] Linking target subprojects/pango/examples/cairosimple
+[3111/3175] Linking target subprojects/pango/examples/cairotwisted
+[3112/3175] Linking target subprojects/gdk-pixbuf/gdk-pixbuf/pixops/timescale
+[3113/3175] Linking target subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-csource
+[3114/3175] Linking target subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-query-loaders
+[3115/3175] Linking target subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-pixdata
+[3116/3175] Linking target subprojects/tiff-4.7.0/test/ascii_tag
+[3117/3175] Linking target subprojects/tiff-4.7.0/test/custom_dir
+[3118/3175] Linking target subprojects/tiff-4.7.0/test/defer_strile_loading
+[3119/3175] Linking target subprojects/tiff-4.7.0/test/custom_dir_EXIF_231
+[3120/3175] Linking target subprojects/tiff-4.7.0/test/defer_strile_writing
+[3121/3175] Linking target subprojects/tiff-4.7.0/test/rewrite_tag
+[3122/3175] Linking target subprojects/tiff-4.7.0/test/test_append_to_strip
+[3123/3175] Linking target subprojects/tiff-4.7.0/test/test_IFD_enlargement
+[3124/3175] Linking target subprojects/tiff-4.7.0/test/test_directory
+[3125/3175] Linking target subprojects/tiff-4.7.0/test/test_open_options
+[3126/3175] Linking target subprojects/tiff-4.7.0/test/test_signed_tags
+[3127/3175] Linking target subprojects/tiff-4.7.0/test/testtypes
+[3128/3175] Linking target subprojects/tiff-4.7.0/test/short_tag
+[3129/3175] Linking target subprojects/tiff-4.7.0/test/long_tag
+[3130/3175] Linking target subprojects/tiff-4.7.0/test/strip_rw
+[3131/3175] Linking target subprojects/tiff-4.7.0/test/raw_decode
+[3132/3175] Linking target 'subprojects/libepoxy/test/header guards'
+[3133/3175] Linking static target gdk/android/libgdk-android.a
+[3134/3175] Generating gtk/bn_gresource with a custom command
+[3135/3175] Linking target 'subprojects/libepoxy/test/khronos typedefs'
+[3136/3175] Linking target 'subprojects/libepoxy/test/misc defines'
+[3137/3175] Generating gtk/de_gresource with a custom command
+[3138/3175] Linking target subprojects/libepoxy/test/gl_version
+[3139/3175] Generating gtk/da_gresource with a custom command
+[3140/3175] Generating gtk/fr_gresource with a custom command
+[3141/3175] Generating gtk/es_gresource with a custom command
+[3142/3175] Generating gtk/et_gresource with a custom command
+[3143/3175] Generating gtk/fi_gresource with a custom command
+[3144/3175] Generating gtk/hu_gresource with a custom command
+[3145/3175] Generating gtk/hi_gresource with a custom command
+[3146/3175] Generating gtk/it_gresource with a custom command
+[3147/3175] Generating gtk/ja_gresource with a custom command
+[3148/3175] Generating gtk/ko_gresource with a custom command
+[3149/3175] Generating gtk/lt_gresource with a custom command
+[3150/3175] Generating gtk/ms_gresource with a custom command
+[3151/3175] Generating gtk/nb_gresource with a custom command
+[3152/3175] Generating gtk/nl_gresource with a custom command
+[3153/3175] Generating gtk/pl_gresource with a custom command
+[3154/3175] Generating gtk/pt_gresource with a custom command
+[3155/3175] Generating gtk/ru_gresource with a custom command
+[3156/3175] Generating gtk/sv_gresource with a custom command
+[3157/3175] Generating gtk/th_gresource with a custom command
+[3158/3175] Generating gtk/zh_gresource with a custom command
+[3159/3175] Generating gtk/uk_gresource with a custom command
+[3160/3175] Compiling gschemas gtk/gsettings-compile-gtk
+[3161/3175] Linking static target testutils/libtestutils.a
+[3162/3175] Linking target tools/gtk4-path-tool
+[3163/3175] Linking target tools/gtk4-builder-tool
+[3164/3175] Linking target tools/gtk4-query-settings
+[3165/3175] Linking target tools/gtk4-image-tool
+[3166/3175] Linking target tools/gtk4-update-icon-cache
+[3167/3175] Linking target tools/gtk4-launch
+[3168/3175] Linking target gtk/compose/compose-parse
+[3169/3175] Compiling gschemas demos/gtk-demo/gsettings-compile-demos_gtk-demo
+[3170/3175] Linking target demos/gtk-demo/gtk4-demo-application
+[3171/3175] Linking target demos/gtk-demo/libgtk4-demo.so
+[3172/3175] Linking target tools/gtk4-rendernode-tool
+[3173/3175] Linking target demos/node-editor/libgtk4-node-editor.so
+[3174/3175] Linking target demos/widget-factory/gtk4-widget-factory
+[3175/3175] Linking target demos/print-editor/gtk4-print-editor
+ninja: Entering directory `/build/gtk/.pixiewood/bin-armv7'
+[1/26] Generating profile-conf with a custom command (wrapped by meson to capture output)
+[2/5] Compiling C++ object subprojects/harfbuzz/src/libharfbuzz-gpu.so.p/hb-gpu.cc.o
+[3/5] Compiling C++ object subprojects/harfbuzz/src/libharfbuzz-gpu.so.p/hb-gpu-draw.cc.o
+[4/5] Compiling C++ object subprojects/harfbuzz/src/libharfbuzz-gpu.so.p/hb-gpu-paint.cc.o
+[5/5] Linking target subprojects/harfbuzz/src/libharfbuzz-gpu.so
+Installing subprojects/pcre2-10.46/pcre2grep to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/pcre2-10.46/pcre2grep'.
+Installing subprojects/libffi-3.7.1/src/libffi.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/libffi-3.7.1/src/libffi.so'.
+Installing subprojects/proxy-libintl-0.5/libintl.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/proxy-libintl-0.5/libintl.so'.
+Installing subprojects/glib/glib/libglib-2.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/glib/glib/libglib-2.0.so'.
+Installing subprojects/glib/gobject/libgobject-2.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/glib/gobject/libgobject-2.0.so'.
+Installing subprojects/glib/gthread/libgthread-2.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/glib/gthread/libgthread-2.0.so'.
+Installing subprojects/glib/gmodule/libgmodule-2.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/glib/gmodule/libgmodule-2.0.so'.
+Installing subprojects/glib/gio/libgio-2.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/glib/gio/libgio-2.0.so'.
+Installing subprojects/glib/girepository/libgirepository-2.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/glib/girepository/libgirepository-2.0.so'.
+Installing subprojects/glib/girepository/compiler/gi-compile-repository to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/glib/girepository/compiler/gi-compile-repository'.
+Installing subprojects/glib/girepository/decompiler/gi-decompile-typelib to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/glib/girepository/decompiler/gi-decompile-typelib'.
+Installing subprojects/glib/girepository/inspector/gi-inspect-typelib to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/glib/girepository/inspector/gi-inspect-typelib'.
+Installing subprojects/fribidi/lib/libfribidi.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/fribidi/lib/libfribidi.so'.
+Installing subprojects/libpng-1.6.49/libpng16.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/libpng-1.6.49/libpng16.so'.
+Installing subprojects/freetype/libfreetype.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/freetype/libfreetype.so'.
+Installing subprojects/harfbuzz/src/libharfbuzz.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/harfbuzz/src/libharfbuzz.so'.
+Installing subprojects/harfbuzz/src/libharfbuzz-subset.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/harfbuzz/src/libharfbuzz-subset.so'.
+Installing subprojects/harfbuzz/src/libharfbuzz-raster.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/harfbuzz/src/libharfbuzz-raster.so'.
+Installing subprojects/harfbuzz/src/libharfbuzz-vector.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/harfbuzz/src/libharfbuzz-vector.so'.
+Installing subprojects/harfbuzz/src/libharfbuzz-gpu.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/harfbuzz/src/libharfbuzz-gpu.so'.
+Installing subprojects/harfbuzz/src/libharfbuzz-gobject.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/harfbuzz/src/libharfbuzz-gobject.so'.
+Installing subprojects/libxml2-2.12.6/libxml2.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/libxml2-2.12.6/libxml2.so'.
+Installing subprojects/libxml2-2.12.6/xmllint to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/libxml2-2.12.6/xmllint'.
+Installing subprojects/fontconfig/libfontconfig.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/fontconfig/libfontconfig.so'.
+Installing subprojects/fontconfig/conf.d/35-lang-normalize.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing subprojects/pixman-0.44.2/pixman/libpixman-1.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/pixman-0.44.2/pixman/libpixman-1.so'.
+Installing subprojects/cairo/src/libcairo.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/cairo/src/libcairo.so'.
+Installing subprojects/cairo/util/cairo-gobject/libcairo-gobject.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/cairo/util/cairo-gobject/libcairo-gobject.so'.
+Installing subprojects/cairo/util/cairo-script/libcairo-script-interpreter.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/cairo/util/cairo-script/libcairo-script-interpreter.so'.
+Installing subprojects/pango/pango/libpango-1.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/pango/pango/libpango-1.0.so'.
+Installing subprojects/pango/pango/libpangoft2-1.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/pango/pango/libpangoft2-1.0.so'.
+Installing subprojects/pango/pango/libpangocairo-1.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/pango/pango/libpangocairo-1.0.so'.
+Installing subprojects/pango/utils/pango-view to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/pango/utils/pango-view'.
+Installing subprojects/pango/utils/pango-list to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/pango/utils/pango-list'.
+Installing subprojects/pango/utils/pango-segmentation to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/pango/utils/pango-segmentation'.
+Installing subprojects/libjpeg-turbo-3.1.1/src/libjpeg.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/libjpeg-turbo-3.1.1/src/libjpeg.so'.
+Installing subprojects/libjpeg-turbo-3.1.1/src/libturbojpeg.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/libjpeg-turbo-3.1.1/src/libturbojpeg.so'.
+Installing subprojects/gdk-pixbuf/gdk-pixbuf/libgdk_pixbuf-2.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/gdk-pixbuf/gdk-pixbuf/libgdk_pixbuf-2.0.so'.
+Installing subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-csource to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-csource'.
+Installing subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-pixdata to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-pixdata'.
+Installing subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-query-loaders to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'subprojects/gdk-pixbuf/gdk-pixbuf/gdk-pixbuf-query-loaders'.
+Installing subprojects/tiff-4.7.0/libtiff/libtiff.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/tiff-4.7.0/libtiff/libtiff.so'.
+Installing subprojects/libepoxy/src/libepoxy.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/libepoxy/src/libepoxy.so'.
+Installing subprojects/graphene/src/libgraphene-1.0.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'subprojects/graphene/src/libgraphene-1.0.so'.
+Installing gtk/bn.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/de.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/da.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/fr.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/es.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/et.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/fi.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/hi.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/hu.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/it.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/ja.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/ko.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/lt.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/ms.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/nb.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/nl.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/pl.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/pt.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/ru.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/sv.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/th.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/uk.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/zh.gresource to /build/gtk/.pixiewood/root/share/gtk-4.0/emoji
+Installing gtk/libgtk-4.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'gtk/libgtk-4.so'.
+Installing tools/gtk4-path-tool to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'tools/gtk4-path-tool'.
+Installing tools/gtk4-query-settings to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'tools/gtk4-query-settings'.
+Installing tools/gtk4-builder-tool to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'tools/gtk4-builder-tool'.
+Installing tools/gtk4-rendernode-tool to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'tools/gtk4-rendernode-tool'.
+Installing tools/gtk4-image-tool to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'tools/gtk4-image-tool'.
+Installing tools/gtk4-update-icon-cache to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'tools/gtk4-update-icon-cache'.
+Installing tools/gtk4-launch to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'tools/gtk4-launch'.
+Installing demos/gtk-demo/libgtk4-demo.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'demos/gtk-demo/libgtk4-demo.so'.
+Installing demos/gtk-demo/gtk4-demo-application to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'demos/gtk-demo/gtk4-demo-application'.
+Installing demos/node-editor/libgtk4-node-editor.so to /build/gtk/.pixiewood/root/lib/armeabi-v7a
+Stripping target 'demos/node-editor/libgtk4-node-editor.so'.
+Installing demos/widget-factory/gtk4-widget-factory to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'demos/widget-factory/gtk4-widget-factory'.
+Installing demos/print-editor/gtk4-print-editor to /build/gtk/.pixiewood/root/bin/armeabi-v7a
+Stripping target 'demos/print-editor/gtk4-print-editor'.
+Installing new directory /build/gtk/.pixiewood/root/var/cache/fontconfig
+Installing /build/gtk/subprojects/fontconfig/conf.d/05-reset-dirs-sample.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/09-autohint-if-no-hinting.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-autohint.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-hinting-full.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-hinting-medium.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-hinting-none.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-hinting-slight.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-no-antialias.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-scale-bitmap-fonts.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-sub-pixel-bgr.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-sub-pixel-none.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-sub-pixel-rgb.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-sub-pixel-vbgr.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-sub-pixel-vrgb.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-unhinted.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/10-yes-antialias.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/11-lcdfilter-default.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/11-lcdfilter-legacy.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/11-lcdfilter-light.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/11-lcdfilter-none.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/20-unhint-small-vera.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/25-unhint-nonlatin.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/30-metric-aliases.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/40-nonlatin.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/45-generic.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/45-latin.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/48-guessfamily.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/48-spacing.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/49-sansserif.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/50-user.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/51-local.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/60-generic.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/60-latin.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/65-fonts-persian.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/65-khmer.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/65-nonlatin.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/69-unifont.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/70-no-bitmaps.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/70-no-bitmaps-and-emoji.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/70-no-bitmaps-except-emoji.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/70-yes-bitmaps.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/80-delicious.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/subprojects/fontconfig/conf.d/90-synthetic.conf to /build/gtk/.pixiewood/root/share/fontconfig/conf.avail
+Installing /build/gtk/.pixiewood/bin-armv7/subprojects/fontconfig/conf.d/README to /build/gtk/.pixiewood/root/etc/fonts/conf.d
+Installing /build/gtk/.pixiewood/bin-armv7/subprojects/fontconfig/fonts.conf to /build/gtk/.pixiewood/root/etc/fonts
+Installing /build/gtk/subprojects/fontconfig/fonts.dtd to /build/gtk/.pixiewood/root/share/xml/fontconfig
+Installing /build/gtk/gtk/org.gtk.gtk4.Settings.FileChooser.gschema.xml to /build/gtk/.pixiewood/root/share/glib-2.0/schemas
+Installing /build/gtk/gtk/org.gtk.gtk4.Settings.ColorChooser.gschema.xml to /build/gtk/.pixiewood/root/share/glib-2.0/schemas
+Installing /build/gtk/gtk/org.gtk.gtk4.Settings.EmojiChooser.gschema.xml to /build/gtk/.pixiewood/root/share/glib-2.0/schemas
+Installing /build/gtk/gtk/org.gtk.gtk4.Settings.Debug.gschema.xml to /build/gtk/.pixiewood/root/share/glib-2.0/schemas
+Installing /build/gtk/gtk/org.gtk.gtk4.Inspector.gschema.xml to /build/gtk/.pixiewood/root/share/glib-2.0/schemas
+Running custom install script '/usr/bin/python3 /build/gtk/subprojects/fontconfig/conf.d/link_confs.py /share/fontconfig/conf.avail /etc/fonts/conf.d 10-scale-bitmap-fonts.conf 10-yes-antialias.conf 11-lcdfilter-default.conf 20-unhint-small-vera.conf 30-metric-aliases.conf 40-nonlatin.conf 45-generic.conf 45-latin.conf 48-spacing.conf 49-sansserif.conf 50-user.conf 51-local.conf 60-generic.conf 60-latin.conf 65-fonts-persian.conf 65-nonlatin.conf 69-unifont.conf 80-delicious.conf 90-synthetic.conf 10-hinting-slight.conf 10-sub-pixel-none.conf 70-no-bitmaps-except-emoji.conf'
+Downloading https://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 9.3.1!
+
+Here are the highlights of this release:
+ - Test reporting improvements
+ - Error and warning improvements
+ - Build authoring improvements
+
+For more details see https://docs.gradle.org/9.3.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+[=========                              ] 25%                                   
+Checking the license for package Android SDK Platform-Tools in /opt/android/licenses
+License for package Android SDK Platform-Tools accepted.
+Preparing "Install Android SDK Platform-Tools v.37.0.3".
+"Install Android SDK Platform-Tools v.37.0.3" ready.
+Installing Android SDK Platform-Tools in /opt/android/platform-tools
+"Install Android SDK Platform-Tools v.37.0.3" complete.
+"Install Android SDK Platform-Tools v.37.0.3" finished.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:generateReleaseResources
+> Task :app:mergeReleaseNativeLibs
+> Task :app:packageReleaseResources
+> Task :app:processReleaseNavigationResources
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libcairo-gobject.so, libcairo-script-interpreter.so, libcairo.so, libepoxy.so, libffi.so, libfontconfig.so, libfreetype.so, libfribidi.so, libgdk_pixbuf-2.0.so, libgio-2.0.so, libgirepository-2.0.so, libglib-2.0.so, libgmodule-2.0.so, libgobject-2.0.so, libgraphene-1.0.so, libgthread-2.0.so, libgtk-4.so, libgtk4-demo.so, libgtk4-node-editor.so, libharfbuzz-gobject.so, libharfbuzz-gpu.so, libharfbuzz-raster.so, libharfbuzz-subset.so, libharfbuzz-vector.so, libharfbuzz.so, libintl.so, libjpeg.so, libpango-1.0.so, libpangocairo-1.0.so, libpangoft2-1.0.so, libpixman-1.so, libpng16.so, libtiff.so, libturbojpeg.so, libxml2.so. Run with --info option to learn more.
+
+> Task :app:javaPreCompileRelease
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:parseReleaseLocalResources
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:compileReleaseNavigationResources
+> Task :app:generateReleaseRFile
+> Task :app:mergeReleaseResources
+
+> Task :app:compileReleaseJavaWithJavac
+Note: /build/gtk/.pixiewood/android/app/src/main/java/org/gtk/android/ToplevelActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseArtProfile
+> Task :app:processReleaseManifestForPackage
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeExtDexRelease
+> Task :app:mergeReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:extractProguardFiles
+> Task :app:compressReleaseAssets
+> Task :app:processReleaseResources
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:dexBuilderRelease
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:collectReleaseDependencies
+> Task :app:optimizeReleaseResources
+> Task :app:mergeReleaseJavaResource
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+[Incubating] Problems report is available at: file:///build/gtk/.pixiewood/android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 46s
+45 actionable tasks: 45 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html
+
+=== 03:42:29 Tanda tangani APK ===
+total 75548
+drwxr-xr-x 2 root root     4096 Dec  5 03:42 .
+drwxr-xr-x 3 root root     4096 Dec  5 03:42 ..
+-rw-r--r-- 1 root root 38670726 Dec  5 03:42 app-armeabi-v7a-release-unsigned.apk
+-rw-r--r-- 1 root root 38670726 Dec  5 03:42 app-universal-release-unsigned.apk
+-rw-r--r-- 1 root root      728 Dec  5 03:42 output-metadata.json
+total 38100
+drwxr-xr-x 2 root root     4096 Dec  5 03:42 .
+drwxr-xr-x 6 root root     4096 Dec  5 03:42 ..
+-rw-r--r-- 1 root root 38690965 Dec  5 03:42 uji-gtk4-demo-armv7-32bit.apk
+-rw-r--r-- 1 root root   308611 Dec  5 03:42 uji-gtk4-demo-armv7-32bit.apk.idsig
+
+=== 03:42:30 Simpan simbol (untuk membaca log crash) ===
+-rw-r--r-- 1 root root 11590000 Dec  5 03:42 /build/symbols-armv7.tar.xz
+
+=== 03:42:37 Selesai ===

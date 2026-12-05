@@ -1,0 +1,300 @@
+  SIMD
+    SSE             : NO
+    GCC/Clang vector: NO
+    ARM NEON        : YES
+
+  Features
+    GObject types   : YES
+    Introspection   : NO
+
+  Build
+    Documentation   : NO
+    Tests           : NO
+    Installed tests : YES
+
+harfbuzz 14.4.0
+
+  Directories
+    prefix                    : /
+    bindir                    : bin/armeabi-v7a
+    libdir                    : lib/armeabi-v7a
+    includedir                : include
+    datadir                   : share
+    cmakepackagedir           : lib/armeabi-v7a/cmake
+
+  Unicode callbacks (you want at least one)
+    Builtin                   : YES
+    Glib                      : YES
+    ICU                       : NO
+
+  Font callbacks (the more the merrier)
+    Builtin                   : YES
+    FreeType                  : YES
+    Fontations                : NO
+
+  Additional shapers
+    Graphite2                 : NO
+    WebAssembly (experimental): NO
+
+  Platform / other shapers (not normally needed)
+    CoreText                  : NO
+    DirectWrite               : NO
+    GDI/Uniscribe             : NO
+    HarfRust                  : NO
+    kbts                      : NO
+
+  Additional libraries
+    Subset                    : YES
+    Raster (experimental)     : YES
+    Vector (experimental)     : YES
+    GPU (experimental)        : YES
+
+  Dependencies used by additional libraries
+    PNG                       : YES
+    Zlib                      : YES
+
+  Other features
+    Utilities                 : NO
+    Documentation             : NO
+    GObject bindings          : YES
+    Cairo integration         : NO
+    Introspection             : NO
+    Experimental APIs         : NO
+
+  Dependencies used by command-line utilities
+    Cairo                     : NO
+    Chafa                     : NO
+
+  Testing
+    Tests                     : NO
+    Benchmark                 : NO
+
+libffi 3.7.1
+
+    Host CPU       : armv7a
+    Host CPU family: arm
+    Host system    : android
+    Target         : ARM
+    ASM sources    : sysv.S
+    C sources      : ffi.c
+
+libjpeg-turbo 3.1.1
+
+    Neon SIMD intrinsics: full
+
+pango 1.59.0
+
+  Font backends
+    Fontconfig   : true
+    DirectWrite  : false
+    CoreText     : false
+
+  Features
+    Cairo        : true
+    Thai         : false
+    Sysprof      : false
+
+  Toolchain
+    C Compiler   : clang
+    C++ Compiler : clang
+    Linker       : ld.lld
+
+  Build
+    Debugging    : false
+    Optimization : 3
+    Introspection: false
+    Documentation: false
+    Man pages    : false
+    Tests        : true
+    Examples     : true
+
+  Directories
+    prefix       : /
+    includedir   : /include
+    libdir       : /lib/armeabi-v7a
+    datadir      : /share
+
+gtk 4.25.2
+
+  Components
+    Display backends : android
+    Print backends   : file
+    Media backends   :
+
+  Features
+    Vulkan support   : true
+    Cloud support    : false
+    Sysprof support  : false
+    Colord support   : false
+    Tracker support  : false
+    AccessKit support: false
+
+  Toolchain
+    Compiler         : clang
+    Linker           : ld.lld
+
+  Build
+    Debugging        : false
+    Optimization     : 3
+    Introspection    : false
+    Documentation    : false
+    Man pages        : false
+    Testsuite        : false
+    Tests            : false
+    Demos            : true
+    Examples         : false
+
+  Directories
+    Prefix           : /
+    Includedir       : /include
+    Libdir           : /lib/armeabi-v7a
+    Datadir          : /share
+
+  Subprojects (for host machine)
+    cairo            : YES (from pango)
+    fontconfig       : YES 2 warnings (from pango)
+    freetype2        : YES (from pango => harfbuzz)
+    fribidi          : YES (from pango)
+    gdk-pixbuf       : YES 1 warnings
+    glib             : YES
+    gperf            : YES (from pango => fontconfig)
+    graphene         : YES 1 warnings
+    gvdb             : YES (from glib)
+    harfbuzz         : YES (from pango)
+    libepoxy         : YES 1 warnings
+    libffi           : YES (from glib)
+    libjpeg-turbo    : YES (from gdk-pixbuf)
+    libpng           : YES (from pango => harfbuzz => freetype2)
+    libtiff          : YES
+    libxml2          : YES (from pango => fontconfig)
+    pango            : YES 3 warnings
+    pcre2            : YES (from glib)
+    pixman           : YES (from pango => cairo)
+    proxy-libintl    : YES (from glib)
+
+  User defined options
+    Cross files      : .pixiewood/toolchain.cross
+                       /build/pixiewood//prepare/arch/armv7.cross
+                       /build/pixiewood//prepare/android.cross
+    build-demos      : true
+    build-examples   : false
+    build-tests      : false
+    build-testsuite  : false
+    buildtype        : release
+    media-gstreamer  : disabled
+    strip            : true
+
+Found ninja-1.13.2 at /usr/bin/ninja
+Running compile:
+Working directory:  /build/gtk/.pixiewood/bin-armv7/meson-private/tmp_vjb5k6h
+Code:
+
+-----------
+Command line: `cc /build/gtk/.pixiewood/bin-armv7/meson-private/tmp_vjb5k6h/testfile.c -o /build/gtk/.pixiewood/bin-armv7/meson-private/tmp_vjb5k6h/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -U_FORTIFY_SOURCE --print-search-dirs` -> 0
+stdout:
+install: /usr/lib/gcc/x86_64-linux-gnu/16/
+programs: =/usr/libexec/gcc/x86_64-linux-gnu/16/:/usr/libexec/gcc/x86_64-linux-gnu/16/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../x86_64-linux-gnu/bin/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../x86_64-linux-gnu/bin/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../x86_64-linux-gnu/bin/
+libraries: =/usr/lib/gcc/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../x86_64-linux-gnu/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib/:/lib/x86_64-linux-gnu/16/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/16/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../x86_64-linux-gnu/lib/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../:/lib/:/usr/lib/
+-----------
+Failed to guess install tag for /lib/armeabi-v7a/gio/modules
+Failed to guess install tag for /share/aclocal/freetype2.m4
+Failed to guess install tag for /lib/armeabi-v7a/cmake/harfbuzz/harfbuzz-config.cmake
+Failed to guess install tag for /lib/armeabi-v7a/graphene-1.0/include/graphene-config.h
+Failed to guess install tag for /share/gtk-4.0/gtk4builder.rng
+Failed to guess install tag for /share/gettext/its/gtk4builder.loc
+Failed to guess install tag for /share/gettext/its/gtk4builder.its
+Failed to guess install tag for /share/applications/org.gtk.Demo4.desktop
+Failed to guess install tag for /share/glib-2.0/schemas/org.gtk.Demo4.gschema.xml
+Failed to guess install tag for /share/metainfo/org.gtk.Demo4.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.gtk4.NodeEditor.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.gtk4.NodeEditor.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.WidgetFactory4.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.WidgetFactory4.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.PrintEditor4.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.PrintEditor4.appdata.xml
+Failed to guess install tag for /share/gtk-4.0/valgrind/gtk.supp
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Command line for building ['gtk/libgtk.a'] is long, using a response file
+!meson_ci!/ci_include "/build/gtk/.pixiewood/bin-armv7/build.ninja"
+Failed to guess install tag for /lib/armeabi-v7a/gio/modules
+Failed to guess install tag for /share/aclocal/freetype2.m4
+Failed to guess install tag for /lib/armeabi-v7a/cmake/harfbuzz/harfbuzz-config.cmake
+Failed to guess install tag for /lib/armeabi-v7a/graphene-1.0/include/graphene-config.h
+Failed to guess install tag for /share/gtk-4.0/gtk4builder.rng
+Failed to guess install tag for /share/gettext/its/gtk4builder.loc
+Failed to guess install tag for /share/gettext/its/gtk4builder.its
+Failed to guess install tag for /share/applications/org.gtk.Demo4.desktop
+Failed to guess install tag for /share/glib-2.0/schemas/org.gtk.Demo4.gschema.xml
+Failed to guess install tag for /share/metainfo/org.gtk.Demo4.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.gtk4.NodeEditor.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.gtk4.NodeEditor.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.WidgetFactory4.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.WidgetFactory4.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.PrintEditor4.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.PrintEditor4.appdata.xml
+Failed to guess install tag for /share/gtk-4.0/valgrind/gtk.supp
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /lib/armeabi-v7a/gio/modules
+Failed to guess install tag for /share/aclocal/freetype2.m4
+Failed to guess install tag for /lib/armeabi-v7a/cmake/harfbuzz/harfbuzz-config.cmake
+Failed to guess install tag for /lib/armeabi-v7a/graphene-1.0/include/graphene-config.h
+Failed to guess install tag for /share/gtk-4.0/gtk4builder.rng
+Failed to guess install tag for /share/gettext/its/gtk4builder.loc
+Failed to guess install tag for /share/gettext/its/gtk4builder.its
+Failed to guess install tag for /share/applications/org.gtk.Demo4.desktop
+Failed to guess install tag for /share/glib-2.0/schemas/org.gtk.Demo4.gschema.xml
+Failed to guess install tag for /share/metainfo/org.gtk.Demo4.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.gtk4.NodeEditor.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.gtk4.NodeEditor.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.WidgetFactory4.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.WidgetFactory4.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.PrintEditor4.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.PrintEditor4.appdata.xml
+Failed to guess install tag for /share/gtk-4.0/valgrind/gtk.supp
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /lib/armeabi-v7a/gio/modules
+Failed to guess install tag for /share/aclocal/freetype2.m4
+Failed to guess install tag for /lib/armeabi-v7a/cmake/harfbuzz/harfbuzz-config.cmake
+Failed to guess install tag for /lib/armeabi-v7a/graphene-1.0/include/graphene-config.h
+Failed to guess install tag for /share/gtk-4.0/gtk4builder.rng
+Failed to guess install tag for /share/gettext/its/gtk4builder.loc
+Failed to guess install tag for /share/gettext/its/gtk4builder.its
+Failed to guess install tag for /share/applications/org.gtk.Demo4.desktop
+Failed to guess install tag for /share/glib-2.0/schemas/org.gtk.Demo4.gschema.xml
+Failed to guess install tag for /share/metainfo/org.gtk.Demo4.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.gtk4.NodeEditor.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.gtk4.NodeEditor.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.WidgetFactory4.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.WidgetFactory4.appdata.xml
+Failed to guess install tag for /share/applications/org.gtk.PrintEditor4.desktop
+Failed to guess install tag for /share/metainfo/org.gtk.PrintEditor4.appdata.xml
+Failed to guess install tag for /share/gtk-4.0/valgrind/gtk.supp
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
+Failed to guess install tag for /share/icons/hicolor/dummy
