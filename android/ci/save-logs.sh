@@ -22,6 +22,16 @@ for ml in "$W"/gtk/.pixiewood/bin-*/meson-logs/meson-log.txt; do
   [ -f "$ml" ] && tail -n 300 "$ml" > "$D/meson-log-tail.txt"
 done
 
+# Simbol pustaka (untuk menerjemahkan alamat di log crash), lewati jika terlalu besar.
+for s in "$W"/symbols-*.tar.xz; do
+  [ -f "$s" ] || continue
+  if [ "$(stat -c %s "$s")" -lt 95000000 ]; then
+    cp "$s" "$D/"
+  else
+    echo "simbol terlalu besar, dilewati: $(basename "$s")" >> "$D/status.txt"
+  fi
+done
+
 cd "$D" || exit 0
 git init -q -b android-logs .
 git config user.name "github-actions[bot]"

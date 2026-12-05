@@ -8,6 +8,7 @@
 # "armv7" (armeabi-v7a, 32-bit) ke Pixiewood. Build arm64 sudah terbukti jalan.
 set -euo pipefail
 
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"   # akar checkout repo ini
 : "${W:=/build}"
 : "${LOG:=$W/build.log}"
 export ANDROID_HOME="${ANDROID_HOME:-/opt/android}"
@@ -72,6 +73,13 @@ sed -i 's/Set::Scalar->new("aarch64", "x86_64")/Set::Scalar->new("aarch64", "x86
 grep -n 'Set::Scalar->new("aarch64"' "$W/pixiewood/pixiewood"
 grep -q '"armv7")' "$W/pixiewood/pixiewood" || { echo "Gagal menambahkan armv7 ke Pixiewood"; exit 1; }
 
+step "Pasang perekam crash"
+# Saat aplikasi dibuka setelah crash, CrashReporter menulis log ke folder Download.
+GLUE="$W/gtk/gdk/android/glue/java/org/gtk/android"
+cp "$REPO/android/java/CrashReporter.java" "$GLUE/"
+sed -i 's/^\([[:space:]]*\)super\.onCreate();/&\n\1CrashReporter.collect(this);/' "$GLUE/RuntimeApplication.java"
+grep -n -B1 'CrashReporter.collect' "$GLUE/RuntimeApplication.java" || { echo "Gagal memasang perekam crash"; exit 1; }
+
 step "Pasang Android SDK dan NDK"
 bash -x "$W/gtk/.gitlab-ci/android-sdk.sh" > "$W/sdk.log" 2>&1 || { tail -n 80 "$W/sdk.log"; exit 1; }
 tail -n 20 "$W/sdk.log"
@@ -124,5 +132,16 @@ mkdir -p "$W/apk"
   --ks .gitlab-ci/debug.keystore --ks-pass pass:android \
   --in "$IN" --out "$W/apk/$OUT_NAME"
 ls -la "$W/apk"
+
+step "Simpan simbol (untuk membaca log crash)"
+# Pustaka di APK sudah di-strip. Salinan dari folder build masih punya tabel
+# simbol, jadi alamat di log crash bisa diterjemahkan ke nama fungsi.
+if find ".pixiewood/bin-$ARCH" -name '*.so*' -type f -print0 \
+     | tar --null -T - -cJf "$W/symbols-$ARCH.tar.xz" --transform 's#.*/##'; then
+  ls -la "$W/symbols-$ARCH.tar.xz"
+else
+  echo "Peringatan: gagal menyimpan simbol (APK tetap jadi)"
+  rm -f "$W/symbols-$ARCH.tar.xz"
+fi
 
 step "Selesai"
