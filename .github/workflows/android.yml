@@ -1,0 +1,86 @@
+# Build Android. Workflow ini sengaja tipis: semua langkah build ada di
+# android/ci/*.sh, jadi perbaikan cukup mengubah skrip itu.
+# Hasil: APK di halaman Releases dan ringkasan log di branch android-logs.
+
+name: Android
+
+on:
+  push:
+    branches: [android]
+    paths:
+      - .github/workflows/android.yml
+      - android/ci/**
+  workflow_dispatch:
+
+concurrency:
+  group: android-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: debian:sid
+    timeout-minutes: 300
+    permissions:
+      contents: write   # untuk menyimpan log ke branch android-logs
+    defaults:
+      run:
+        shell: bash
+    env:
+      W: /build
+      LOG: /build/build.log
+    steps:
+      - name: Pasang git
+        run: apt-get update -qq && apt-get install -y -qq git ca-certificates > /dev/null
+
+      - name: Ambil skrip build
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: android
+          fetch-depth: 1
+          submodules: false
+
+      - name: Pasang Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build
+        run: bash android/ci/build-gtk-demo.sh
+
+      - name: Unggah APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: /build/apk/*.apk
+          if-no-files-found: error
+
+      - name: Simpan log ke branch android-logs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ job.status }}
+        run: bash android/ci/save-logs.sh
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: android-terbaru
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: apk
+      - name: Terbitkan di Releases
+        run: |
+          set -eo pipefail
+          R="$GITHUB_REPOSITORY"
+          gh release delete "$TAG" --repo "$R" --yes --cleanup-tag || true
+          gh release create "$TAG" apk/*.apk --repo "$R" --target "$GITHUB_SHA" --prerelease \
+            --title "Android build terbaru" \
+            --notes "Build otomatis dari branch android. Butuh Android 12+ dan HP 64-bit (arm64). Log: $GITHUB_SERVER_URL/$R/actions/runs/$GITHUB_RUN_ID"
