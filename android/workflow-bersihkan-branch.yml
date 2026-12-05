@@ -1,0 +1,41 @@
+# Sekali jalan: menghapus semua branch hasil import Inkscape, kecuali
+# master, android, android-logs, dan default branch repo.
+# Berjalan otomatis saat file ini ditambahkan ke branch android.
+# Branch yang terhapus masih bisa diambil lagi dari gitlab.com/inkscape/inkscape.
+
+name: Bersihkan branch
+
+on:
+  push:
+    branches: [android]
+    paths:
+      - .github/workflows/bersihkan-branch.yml
+
+permissions:
+  contents: write
+
+jobs:
+  hapus:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hapus branch yang tidak dipakai
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          KEEP="master android android-logs $DEFAULT"
+          git init -q repo && cd repo
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          mapfile -t ALL < <(git ls-remote --heads origin | sed 's#.*refs/heads/##')
+          DEL=()
+          for b in "${ALL[@]}"; do
+            case " $KEEP " in *" $b "*) continue ;; esac
+            DEL+=("$b")
+          done
+          echo "Total branch: ${#ALL[@]}, akan dihapus: ${#DEL[@]}"
+          for ((i = 0; i < ${#DEL[@]}; i += 50)); do
+            git push -q origin --delete "${DEL[@]:i:50}" || echo "Sebagian gagal dihapus di kelompok $i"
+          done
+          echo "Branch yang tersisa:"
+          git ls-remote --heads origin | sed 's#.*refs/heads/##'
